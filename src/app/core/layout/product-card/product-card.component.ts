@@ -43,7 +43,7 @@ import { backendMediaUrl } from '../../services/media-url';
     </div>
     @if (promo()) {
       <p class="promo-caption"><strong>{{ t('مقدمة الكورس', 'Course introduction') }}</strong>
-        <span>{{ t('فيديو تعريفي، وليس درساً كاملاً', 'Preview only, not a full lesson') }}</span></p>
+        </p>
     }
     <div class="course-body">
       <small>{{
