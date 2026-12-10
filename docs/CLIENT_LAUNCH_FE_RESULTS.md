@@ -13,6 +13,36 @@ Docker no longer fetches content during image compilation: it uses the committed
 backup. Refreshes are explicit pre-commit/CI operations. The HTTP 500 observations
 below describe the December 9 local backend, not the current production snapshot.
 
+## Review And Consultation UI Update: 2026-12-10
+
+- Removed the general review disclosure component and its root container in both
+  languages. Empty disclosures do not substitute local copy or leave spacing.
+  Mock checkout retains its simulation heading; samples retain their own notices.
+- Review status is initialized independently of the removed component. Requests
+  remain `no-store`, are not persisted, and refresh on startup, session changes,
+  focus, reconnect and page restoration. Backend flags still authorize review-only
+  operations; payment/sample handlers and Mux security were not weakened.
+- Home, directory and profile consultation buttons open one shared CDK dialog
+  over the current page. Existing request/book URLs open it over the directory.
+  Focus trapping/restoration, Escape/backdrop dismissal, scroll blocking and a
+  viewport-constrained mobile form are supported. Pending submissions cannot be
+  dismissed or submitted twice. API payload and bilingual receipts are unchanged.
+- Both existing transparent specialist PNGs are now also used in profile and
+  modal headers. Photos are contained without colored image frames or cropping.
+  A new admin-supplied image URL remains authoritative.
+- Browser verification: `node scripts/verify-consultation-modal.mjs`, headless
+  Chrome, 390px/1440px, Arabic/English. Verified no general banner for enabled and
+  disabled review, modal entry points, both portraits, email/WhatsApp validation,
+  failure/retry, duplicate prevention, focus/scroll behavior, simulation controls,
+  and sample notices. All private/action responses used isolated fixtures; no
+  backend writes, real payments, or live protected Mux playback were performed.
+- Verification commands: `npm test -- --watch=false` (89 tests),
+  `npm run build:prod`, `node scripts/verify-consultation-modal.mjs`, and
+  `node scripts/verify-client-launch-ui.mjs`. Production build passes with
+  home/course-detail SCSS budget warnings. Both browser suites passed across all
+  four language/viewport combinations. Screenshots are in
+  `tmp/consultation-modal-screenshots/` (ignored, not deployment assets).
+
 ## Status
 
 Launch UI and the subsequently supplied review supplement are implemented against
@@ -143,7 +173,8 @@ Mux baseline warning is historical, not an instruction to rebuild for this launc
 - `GET /review/status` is private/no-store state, refreshed on authentication/session
   changes, focus, and while signed in. Both enabled and reviewer must be true;
   no email/credential/local-storage marker grants review controls. The returned
-  bilingual disclosure is displayed prominently to the reviewer.
+  dedicated simulation labels and sample notices remain visible; the general
+  disclosure banner was removed in the December 10 UI update above.
 - `/payment/mock/:reference` is accessible only to an authenticated, server-approved
   reviewer in MOCK mode. It collects no card data and explicitly discloses zero
   real charges. SUCCESS/FAILURE/CANCEL call the review completion endpoint.

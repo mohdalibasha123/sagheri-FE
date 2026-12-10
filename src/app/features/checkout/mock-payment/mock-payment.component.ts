@@ -12,7 +12,6 @@ import { Subscription, forkJoin } from 'rxjs';
   template: `<section class="workspace">
     <h1>{{ t('محاكاة الدفع — لا توجد رسوم حقيقية', 'Payment simulation: no real charges') }}</h1>
     @if (review.allowed() && review.status()?.paymentMode === 'MOCK') {
-      <p>{{ t(review.status()?.disclosureAr || '', review.status()?.disclosureEn || '') }}</p>
       @if (payment(); as value) {
         <p>{{ value.reference }} · {{ value.status }}</p>
         <p>{{ value.totalAmount }} {{ value.currency }}</p>

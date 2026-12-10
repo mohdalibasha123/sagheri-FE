@@ -25,9 +25,9 @@
               <span class="tag">{{ t }}</span>
             }
           </div>
-          <a [routerLink]="['/consultations/request', sp.id]" class="btn-book">
+          <button type="button" (click)="consultations.open(sp.id)" class="btn-book">
             {{ text('طلب استشارة مع', 'Request support from') }} {{ text(sp.name, sp.nameEn) }}
-          </a>
+          </button>
           <a [routerLink]="['/specialists', sp.id]" class="link-profile">{{ text('عرض الملف الشخصي', 'View profile') }}</a>
         </div>
       }

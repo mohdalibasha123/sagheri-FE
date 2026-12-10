@@ -274,6 +274,7 @@ h1 {
   font-weight: 800;
   text-decoration: none;
 }
+.card-action { border: 0; background: transparent; padding: 0; font: inherit; font-weight: 800; cursor: pointer; min-height: 44px; }
 
 .course-card {
   overflow: hidden;

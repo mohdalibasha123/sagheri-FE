@@ -7,6 +7,11 @@
 @use 'assets/styles/components/cards';
 @use 'assets/styles/components/forms';
 @use 'assets/styles/layout/admin';
+@use '@angular/cdk/overlay-prebuilt.css';
+
+.consultation-backdrop.cdk-overlay-backdrop { background: rgba(40, 30, 25, .48); }
+.consultation-dialog-panel { min-width: 0; }
+.consultation-dialog-panel .cdk-dialog-container { outline: none; }
 
 @media (max-width: 767px) {
   html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }

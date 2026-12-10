@@ -1,4 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, effect, inject, signal } from '@angular/core';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
+import { LucideX, LucideSend, LucideCircleCheck } from '@lucide/angular';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -14,99 +16,30 @@ import {
 import { LanguageStateService } from '../../../../core/state/language-state.service';
 import { AuthStateService } from '../../../../core/state/auth-state.service';
 import { ALL_COUNTRIES } from '../../../../core/constants/countries';
-import { backendMediaUrl } from '../../../../core/services/media-url';
+import { specialistCardPhoto } from '../../../../core/services/media-url';
 
 @Component({
   selector: 'app-consultation-booking',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, LucideX, LucideSend, LucideCircleCheck],
   templateUrl: './consultation-booking.component.html',
-  styles: [
-    `
-      .request {
-        max-width: 760px;
-        margin: auto;
-        padding: 40px 24px 80px;
-        color: var(--sagheri-text);
-      }
-      header {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-      }
-      img {
-        object-fit: contain;
-        border-radius: 8px;
-      }
-      h1 {
-        font-size: 25px;
-      }
-      form,
-      fieldset {
-        display: grid;
-        gap: 18px;
-      }
-      fieldset {
-        border: 0;
-        padding: 0;
-        min-width: 0;
-      }
-      label {
-        display: grid;
-        gap: 8px;
-      }
-      input,
-      select,
-      textarea,
-      button {
-        width: 100%;
-        min-width: 0;
-        min-height: 44px;
-        border: 1px solid var(--sagheri-border);
-        border-radius: 6px;
-        padding: 10px 12px;
-        font: inherit;
-        background: #fff;
-      }
-      textarea {
-        resize: vertical;
-        min-height: 140px;
-      }
-      button {
-        background: var(--sagheri-primary);
-        color: white;
-        cursor: pointer;
-      }
-      button:disabled {
-        opacity: 0.6;
-      }
-      .error {
-        color: var(--sagheri-danger);
-      }
-      @media (max-width: 600px) {
-        header {
-          align-items: flex-start;
-        }
-        img {
-          width: 80px;
-          height: 100px;
-        }
-      }
-    `,
-  ],
+  styleUrl: './consultation-booking.component.scss',
 })
 export class ConsultationBookingComponent {
   private readonly language = inject(LanguageStateService);
   private readonly content = inject(PublicContentService);
   private readonly api = inject(ConsultationRequestsService);
   private readonly route = inject(ActivatedRoute);
+  private readonly data = inject<{ specialistId: string }>(DIALOG_DATA, { optional: true });
+  private readonly dialogRef = inject(DialogRef, { optional: true });
   private readonly auth = inject(AuthStateService);
+  private readonly destroyRef = inject(DestroyRef);
   readonly specialist = signal<BackendSpecialist | undefined>(undefined);
   readonly busy = signal(false);
   readonly error = signal('');
   readonly receipt = signal<ConsultationReceipt | null>(null);
   readonly countries = ALL_COUNTRIES;
-  readonly media = backendMediaUrl;
+  readonly media = specialistCardPhoto;
   readonly form = {
     fullName: this.auth.currentUser()?.fullName || '',
     contactMethod: 'WHATSAPP' as 'EMAIL' | 'WHATSAPP',
@@ -117,8 +50,11 @@ export class ConsultationBookingComponent {
     preferredContactTime: '',
   };
   constructor() {
+    effect(() => {
+      if (this.dialogRef) this.dialogRef.disableClose = this.busy();
+    });
     this.content
-      .specialist(this.route.snapshot.paramMap.get('specialistId') || '')
+      .specialist(this.data?.specialistId || this.route.snapshot.paramMap.get('specialistId') || '')
       .pipe(takeUntilDestroyed())
       .subscribe({
         next: (item) => this.specialist.set(item),
@@ -127,6 +63,12 @@ export class ConsultationBookingComponent {
   }
   t(ar: string, en?: string): string {
     return this.language.language() === 'en' ? en || ar : ar;
+  }
+  get direction(): 'rtl' | 'ltr' {
+    return this.language.language() === 'en' ? 'ltr' : 'rtl';
+  }
+  close(): void {
+    if (!this.busy()) this.dialogRef?.close();
   }
   submit(valid: boolean | null): void {
     if (this.busy() || !this.specialist()) return;
@@ -158,7 +100,7 @@ export class ConsultationBookingComponent {
     };
     this.busy.set(true);
     this.error.set('');
-    this.api.submit(body).subscribe({
+    this.api.submit(body).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: (receipt) => {
         this.receipt.set(receipt);
         this.busy.set(false);

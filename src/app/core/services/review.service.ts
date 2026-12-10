@@ -73,10 +73,11 @@ export class ReviewService {
     const focus = () => {
       if (!document.hidden) this.refresh();
     };
-    window.addEventListener('focus', focus);
+    const refreshEvents = ['focus', 'online', 'pageshow'];
+    for (const event of refreshEvents) window.addEventListener(event, focus);
     inject(DestroyRef).onDestroy(() => {
       clearInterval(timer);
-      window.removeEventListener('focus', focus);
+      for (const event of refreshEvents) window.removeEventListener(event, focus);
       this.request?.unsubscribe();
     });
   }

@@ -145,9 +145,9 @@ const browser = await browserFixture(async (request) => {
   const url = new URL(request.url);
   if (url.pathname.includes('/images/specialists/'))
     return {
-      type: 'image/jpeg',
+      type: url.pathname.endsWith('.png') ? 'image/png' : 'image/jpeg',
       bytes: await readFile(
-        'C:/Users/mohd0/Documents/GitHub/sagheri-BE/src/main/resources/static' + url.pathname,
+        (url.pathname.endsWith('-card.png') ? 'public' : 'C:/Users/mohd0/Documents/GitHub/sagheri-BE/src/main/resources/static') + url.pathname,
       ),
     };
   const path = url.pathname.replace('/api/v1', '');

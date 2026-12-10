@@ -11,6 +11,7 @@ import { LanguageStateService } from '../../../core/state/language-state.service
 import { ProductCardComponent } from '../../../core/layout/product-card/product-card.component';
 import { specialistBioParagraphs } from '../../../core/models/specialist-content';
 import { specialistCardPhoto } from '../../../core/services/media-url';
+import { ConsultationDialogService } from '../consultations/consultation-booking/consultation-dialog.service';
 
 @Component({
   selector: 'app-home',
@@ -27,6 +28,7 @@ export class HomeComponent {
   readonly openFaq = signal<number | null>(null);
   readonly error = signal(false);
   readonly media = specialistCardPhoto;
+  readonly consultations = inject(ConsultationDialogService);
   constructor() {
     this.content
       .homeData()

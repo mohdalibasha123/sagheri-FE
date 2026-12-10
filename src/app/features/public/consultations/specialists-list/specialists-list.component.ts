@@ -5,6 +5,7 @@ import { PublicContentService, BackendSpecialist } from '../../../../core/servic
 import { LanguageStateService } from '../../../../core/state/language-state.service';
 import { specialistBioParagraphs, specialistLabels } from '../../../../core/models/specialist-content';
 import { specialistCardPhoto } from '../../../../core/services/media-url';
+import { ConsultationDialogService } from '../consultation-booking/consultation-dialog.service';
 
 interface Specialist {
   imageUrl: string;
@@ -31,6 +32,7 @@ interface Specialist {
   styleUrl: './specialists-list.component.scss',
 })
 export class SpecialistsListComponent {
+  readonly consultations = inject(ConsultationDialogService);
   private readonly languageState = inject(LanguageStateService);
   private readonly content = inject(PublicContentService);
   private readonly cdr = inject(ChangeDetectorRef);

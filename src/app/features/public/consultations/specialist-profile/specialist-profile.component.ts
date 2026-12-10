@@ -1,30 +1,31 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Language } from '../../../../core/enums';
 import { BackendSpecialist, PublicContentService } from '../../../../core/services/public-content.service';
 import { LanguageStateService } from '../../../../core/state/language-state.service';
 import { specialistBioParagraphs, specialistLabels } from '../../../../core/models/specialist-content';
 import { SpecialistBiographyComponent } from './specialist-biography.component';
-import { backendMediaUrl } from '../../../../core/services/media-url';
+import { specialistCardPhoto } from '../../../../core/services/media-url';
+import { ConsultationDialogService } from '../consultation-booking/consultation-dialog.service';
 
 @Component({
   selector: 'app-specialist-profile',
   standalone: true,
-  imports: [RouterLink, SpecialistBiographyComponent],
+  imports: [SpecialistBiographyComponent],
   template: `
     <div class="profile-page">
       <div class="container">
         <div class="profile-header">
-          <div class="avatar">@if (specialist?.imageUrl) { <img [src]="media(specialist?.imageUrl)" [alt]="t(specialist?.nameAr || '',specialist?.nameEn || '')" width="120" height="120" style="object-fit:contain;max-width:100%;height:100%" /> } @else { {{ initial }} }</div>
+          @if (specialist?.imageUrl) { <img class="portrait" [src]="media(specialist?.imageUrl)" [alt]="t(specialist?.nameAr || '',specialist?.nameEn || '')" width="180" height="200" /> } @else { <div class="avatar">{{ initial }}</div> }
           <div class="header-info">
             <h1>{{ t(specialist?.nameAr || '', specialist?.nameEn || specialist?.nameAr || '') }}</h1>
             <p class="specialty">{{ t(specialist?.titleAr || '', specialist?.titleEn || specialist?.titleAr || '') }}</p>
             <p class="short-bio">
               {{ biography[0] || '' }}
             </p>
-            <a [routerLink]="['/consultations/request', specialist?.id]" class="btn-book">
+            <button type="button" (click)="requestConsultation()" [disabled]="!specialist" class="btn-book">
               {{ t('طلب استشارة', 'Request consultation') }}
-            </a>
+            </button>
           </div>
         </div>
         @if (credentials.length) {
@@ -47,9 +48,9 @@ import { backendMediaUrl } from '../../../../core/services/media-url';
           <section class="biography">
             <h2>{{ t('عن الأخصائية', 'About the specialist') }}</h2>
             <app-specialist-biography [bio]="localizedBio" />
-            <a [routerLink]="['/consultations/request', specialist?.id]" class="btn-book">
+            <button type="button" (click)="requestConsultation()" [disabled]="!specialist" class="btn-book">
               {{ t('طلب استشارة فردية', 'Request individual support') }}
-            </a>
+            </button>
           </section>
         }
       </div>
@@ -61,11 +62,12 @@ import { backendMediaUrl } from '../../../../core/services/media-url';
     .profile-page { background:var(--sagheri-bg); padding-bottom:80px; }
     .profile-header { display:flex; align-items:center; gap:28px; padding:72px 0 36px; border-bottom:1px solid var(--sagheri-border); margin-bottom:36px; }
     .header-info { min-width:0; }
+    .portrait { width:180px; height:200px; max-width:100%; object-fit:contain; flex-shrink:0; }
     .avatar { width:120px; height:120px; flex-shrink:0; border-radius:50%; background:linear-gradient(135deg,#c8a882,#a07850); display:flex; align-items:center; justify-content:center; font-size:48px; font-weight:800; color:#fff; }
     h1 { font-size:28px; font-weight:800; color:var(--sagheri-text); margin-bottom:4px; }
     .specialty { font-size:15px; color:var(--sagheri-primary); font-weight:700; margin-bottom:12px; }
     .short-bio { font-size:14px; color:var(--sagheri-muted); line-height:1.7; margin-bottom:18px; }
-    .btn-book { display:inline-block; padding:12px 28px; border-radius:12px; background:var(--sagheri-secondary); color:#fff; font-weight:800; text-decoration:none; font-size:14px; }
+    .btn-book { display:inline-block; padding:12px 28px; border:0; border-radius:8px; background:var(--sagheri-secondary); color:#fff; font:inherit; font-weight:800; text-decoration:none; font-size:14px; cursor:pointer; }
     .profile-section { padding:24px 0; border-bottom:1px solid var(--sagheri-border); }
     .profile-section h2, .biography h2 { font-size:18px; font-weight:800; color:var(--sagheri-text); margin-bottom:16px; }
     .specialty-tags { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0; }
@@ -84,7 +86,12 @@ export class SpecialistProfileComponent {
   private readonly cdr = inject(ChangeDetectorRef);
 
   specialist?: BackendSpecialist;
-  readonly media = backendMediaUrl;
+  readonly media = specialistCardPhoto;
+  private readonly consultations = inject(ConsultationDialogService);
+
+  requestConsultation(): void {
+    if (this.specialist) this.consultations.open(this.specialist.id);
+  }
 
   constructor() {
     const id = this.route.snapshot.paramMap.get('id') || '';

@@ -13,8 +13,8 @@ const status: ReviewStatus = {
   paymentMode: 'MOCK',
   notificationMode: 'SIMULATED',
   sampleVideoMode: 'PUBLIC_INTRO_SAMPLE',
-  disclosureAr: 'مراجعة تجريبية',
-  disclosureEn: 'Review simulation',
+  disclosureAr: '',
+  disclosureEn: '',
 };
 describe('Server-authorized review controls', () => {
   let service: ReviewService, http: HttpTestingController, auth: AuthStateService;
@@ -66,6 +66,26 @@ describe('Server-authorized review controls', () => {
       data: { reference: 'payment-reference', status: 'CANCELLED', provider: 'MOCK' },
     });
     http.expectNone(environment.apiBaseUrl + '/payments/webhook');
+  });
+  it('refreshes empty disclosures and mode flags on reconnect without persisted review data', () => {
+    http.expectOne(environment.apiBaseUrl + '/review/status')
+      .flush({ success: true, data: { ...status, disclosureEn: 'Outdated disclosure' } });
+    expect(service.allowed()).toBe(true);
+    window.dispatchEvent(new Event('online'));
+    const request = http.expectOne(environment.apiBaseUrl + '/review/status');
+    expect(request.request.cache).toBe('no-store');
+    request.flush({ success: true, data: status });
+    expect(service.status()?.disclosureEn).toBe('');
+    expect(service.status()?.paymentMode).toBe('MOCK');
+    expect(service.status()?.notificationMode).toBe('SIMULATED');
+    expect(service.status()?.sampleVideoMode).toBe('PUBLIC_INTRO_SAMPLE');
+    expect(service.allowed()).toBe(true);
+    expect(canOfferReviewSample(service.status(), 'VIDEO_UNAVAILABLE')).toBe(true);
+    window.dispatchEvent(new Event('pageshow'));
+    http.expectOne(environment.apiBaseUrl + '/review/status')
+      .flush({ success: true, data: { ...status, enabled: false } });
+    expect(service.allowed()).toBe(false);
+    expect(localStorage.getItem('reviewStatus')).toBeNull();
   });
   it('clears review privilege immediately on logout/session change', () => {
     http

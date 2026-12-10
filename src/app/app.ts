@@ -4,17 +4,17 @@ import { LanguageStateService } from './core/state/language-state.service';
 import { PublicNavigationComponent } from './core/layout/public-navigation/public-navigation.component';
 import { TakeoverDialogComponent } from './core/layout/takeover-dialog/takeover-dialog.component';
 import { CatalogControlsComponent } from './core/layout/catalog-controls/catalog-controls.component';
-import { ReviewDisclosureComponent } from './core/layout/review-disclosure/review-disclosure.component';
+import { ReviewService } from './core/services/review.service';
 import { PublicContentService } from './core/services/public-content.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, PublicNavigationComponent, TakeoverDialogComponent, CatalogControlsComponent, ReviewDisclosureComponent],
+  imports: [RouterOutlet, PublicNavigationComponent, TakeoverDialogComponent, CatalogControlsComponent],
   template: `
     <app-public-navigation />
     <app-takeover-dialog />
-    <div class="route-content"><app-catalog-controls /><app-review-disclosure />
+    <div class="route-content"><app-catalog-controls />
       @if (content.unavailable()) { <div class="content-alert" role="alert"><span>{{ langState.language()==='en' ? 'Public content is currently unavailable.' : 'المحتوى العام غير متاح حالياً.' }}</span><button type="button" (click)="content.refresh()">{{ langState.language()==='en' ? 'Retry' : 'إعادة المحاولة' }}</button></div> }
       <router-outlet />
     </div>
@@ -32,6 +32,7 @@ import { PublicContentService } from './core/services/public-content.service';
 export class App implements OnInit {
   readonly langState = inject(LanguageStateService);
   readonly content = inject(PublicContentService);
+  private readonly review = inject(ReviewService);
 
   ngOnInit(): void {
     this.content.refresh();

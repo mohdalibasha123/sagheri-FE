@@ -51,8 +51,8 @@ export const routes: Routes = [
         path: 'consultations/book/:specialistId',
         loadComponent: () =>
           import(
-            './features/public/consultations/consultation-booking/consultation-booking.component'
-          ).then((m) => m.ConsultationBookingComponent),
+            './features/public/consultations/consultation-booking/consultation-request-route.component'
+          ).then((m) => m.ConsultationRequestRouteComponent),
       },
       {
         path: 'faq',
@@ -84,7 +84,7 @@ export const routes: Routes = [
         loadComponent: () => import('./features/public/courses/course-detail/course-detail.component').then(m => m.CourseDetailComponent),
       },
       { path: 'bundles', loadComponent: () => import('./features/public/courses/courses-list/courses-list.component').then(m => m.CoursesListComponent) },
-      { path: 'consultations/request/:specialistId', loadComponent: () => import('./features/public/consultations/consultation-booking/consultation-booking.component').then(m => m.ConsultationBookingComponent) },
+      { path: 'consultations/request/:specialistId', loadComponent: () => import('./features/public/consultations/consultation-booking/consultation-request-route.component').then(m => m.ConsultationRequestRouteComponent) },
       {
         path: 'checkout/course/:courseId',
         canActivate: [authGuard],

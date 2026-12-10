@@ -14,7 +14,7 @@ export function backendMediaUrl(path: string | undefined): string {
 
 export function specialistCardPhoto(path: string | undefined): string {
   const url = backendMediaUrl(path);
-  // Use card cutouts only for these original portraits; CMS replacements pass through.
+  // Use the transparent variants on every specialist surface; CMS replacements pass through.
   for (const name of ['bayan', 'walaa']) {
     if (url === backendMediaUrl(`/images/specialists/${name}.jpeg`)) {
       return `images/specialists/${name}-card.png`;

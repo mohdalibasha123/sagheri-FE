@@ -41,9 +41,9 @@
         <h3>{{ text(sp.nameAr, sp.nameEn) }}</h3>
         <p class="role">{{ text(sp.titleAr, sp.titleEn) }}</p>
         <p>{{ bio(sp.bioAr, sp.bioEn) }}</p>
-        <a [routerLink]="['/consultations/request', sp.id]" class="card-action">{{
+        <button type="button" (click)="consultations.open(sp.id)" class="card-action">{{
           text('طلب استشارة', 'Request consultation')
-        }}</a
+        }}</button
         ><a [routerLink]="['/specialists', sp.id]" class="profile-link">{{
           text('عرض الملف الشخصي', 'View profile')
         }}</a>

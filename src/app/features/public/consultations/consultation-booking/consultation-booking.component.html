@@ -1,98 +1,46 @@
-<section class="request">
-  <header>
+<section class="request" [dir]="direction" [attr.aria-busy]="busy()">
+  <header class="request-header">
     @if (specialist()?.imageUrl) {
-      <img
-        [src]="media(specialist()?.imageUrl)"
-        [alt]="t(specialist()?.nameAr || '', specialist()?.nameEn)"
-        width="100"
-        height="120"
-      />
+      <img [src]="media(specialist()?.imageUrl)" [alt]="t(specialist()?.nameAr || '', specialist()?.nameEn)" width="100" height="120" />
     }
-    <div>
-      <h1>{{ t('طلب استشارة', 'Request consultation') }}</h1>
+    <div class="request-heading">
+      <h2 id="consultation-title">{{ t('طلب استشارة', 'Request consultation') }}</h2>
       <p>{{ t(specialist()?.nameAr || '', specialist()?.nameEn) }}</p>
+      <span>{{ t(specialist()?.titleAr || '', specialist()?.titleEn) }}</span>
     </div>
+    <button class="close" type="button" (click)="close()" [disabled]="busy()" [title]="t('إغلاق', 'Close')" [attr.aria-label]="t('إغلاق', 'Close')"><svg lucideX [size]="20"></svg></button>
   </header>
-  @if (error()) {
-    <p class="error" role="alert">{{ error() }}</p>
-  }
-  @if (receipt(); as response) {
-    <p role="status">{{ t(response.confirmationAr, response.confirmationEn) }}</p>
-  } @else {
-    <form #request="ngForm" (ngSubmit)="submit(request.valid)">
-      <fieldset [disabled]="busy()">
-        <label
-          >{{ t('الاسم', 'Full name')
-          }}<input
-            name="fullName"
-            [(ngModel)]="form.fullName"
-            required
-            maxlength="200"
-            autocomplete="name"
-        /></label>
-        <label
-          >{{ t('طريقة التواصل', 'Contact method')
-          }}<select name="contactMethod" [(ngModel)]="form.contactMethod">
-            <option value="WHATSAPP">WhatsApp</option>
-            <option value="EMAIL">{{ t('البريد الإلكتروني', 'Email') }}</option>
-          </select></label
-        >
-        @if (form.contactMethod === 'EMAIL') {
-          <label
-            >{{ t('البريد الإلكتروني', 'Email')
-            }}<input
-              name="email"
-              type="email"
-              email
-              [(ngModel)]="form.email"
-              maxlength="254"
-              required
-              autocomplete="email"
-              dir="ltr"
-          /></label>
-        } @else {
-          <label
-            >{{ t('رقم واتساب الدولي', 'International WhatsApp number')
-            }}<input
-              name="whatsappNumber"
-              type="tel"
-              [(ngModel)]="form.whatsappNumber"
-              required
-              pattern="[+][1-9][0-9]{7,14}"
-              placeholder="+962790000000"
-              dir="ltr"
-              autocomplete="tel"
-          /></label>
-        }
-        <label
-          >{{ t('الدولة', 'Country')
-          }}<select name="country" [(ngModel)]="form.country">
+  <div class="request-body">
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+    @if (receipt(); as response) {
+      <div class="confirmation" role="status">
+        <svg lucideCircleCheck [size]="36" aria-hidden="true"></svg>
+        <p>{{ t(response.confirmationAr, response.confirmationEn) }}</p>
+        <button class="submit" type="button" (click)="close()">{{ t('إغلاق', 'Close') }}</button>
+      </div>
+    } @else {
+      <form #request="ngForm" (ngSubmit)="submit(request.valid)">
+        <fieldset [disabled]="busy()">
+          <label class="full">{{ t('الاسم', 'Full name') }}<input name="fullName" [(ngModel)]="form.fullName" required maxlength="200" autocomplete="name" /></label>
+          <label>{{ t('طريقة التواصل', 'Contact method') }}<select name="contactMethod" [(ngModel)]="form.contactMethod">
+            <option value="WHATSAPP">WhatsApp</option><option value="EMAIL">{{ t('البريد الإلكتروني', 'Email') }}</option>
+          </select></label>
+          @if (form.contactMethod === 'EMAIL') {
+            <label>{{ t('البريد الإلكتروني', 'Email') }}<input name="email" type="email" email [(ngModel)]="form.email" maxlength="254" required autocomplete="email" dir="ltr" /></label>
+          } @else {
+            <label>{{ t('رقم واتساب الدولي', 'International WhatsApp number') }}<input name="whatsappNumber" type="tel" [(ngModel)]="form.whatsappNumber" required pattern="[+][1-9][0-9]{7,14}" placeholder="+962790000000" dir="ltr" autocomplete="tel" /></label>
+          }
+          <label>{{ t('الدولة', 'Country') }}<select name="country" [(ngModel)]="form.country">
             <option value="">{{ t('اختاري الدولة', 'Select country') }}</option>
-            @for (country of countries; track country.code) {
-              <option [value]="country.code">{{ t(country.nameAr, country.nameEn) }}</option>
-            }
-          </select></label
-        >
-        <label
-          >{{ t('ما الدعم الذي تحتاجينه؟', 'What support do you need?')
-          }}<textarea
-            name="problemDescription"
-            [(ngModel)]="form.problemDescription"
-            required
-            maxlength="5000"
-          ></textarea>
-        </label>
-        <label
-          >{{ t('وقت التواصل المفضل', 'Preferred contact time')
-          }}<input
-            name="preferredContactTime"
-            [(ngModel)]="form.preferredContactTime"
-            maxlength="200"
-        /></label>
-        <button type="submit" [disabled]="busy() || !specialist()">
-          {{ busy() ? t('جارٍ الإرسال', 'Submitting') : t('إرسال الطلب', 'Submit request') }}
-        </button>
-      </fieldset>
-    </form>
-  }
+            @for (country of countries; track country.code) { <option [value]="country.code">{{ t(country.nameAr, country.nameEn) }}</option> }
+          </select></label>
+          <label>{{ t('وقت التواصل المفضل', 'Preferred contact time') }}<input name="preferredContactTime" [(ngModel)]="form.preferredContactTime" maxlength="200" /></label>
+          <label class="full">{{ t('ما الدعم الذي تحتاجينه؟', 'What support do you need?') }}<textarea name="problemDescription" [(ngModel)]="form.problemDescription" required maxlength="5000" rows="4"></textarea></label>
+        </fieldset>
+        <footer>
+          <button class="submit" type="submit" [disabled]="busy() || !specialist()"><svg lucideSend [size]="18" aria-hidden="true"></svg>{{ busy() ? t('جارٍ الإرسال', 'Submitting') : t('إرسال الطلب', 'Submit request') }}</button>
+        </footer>
+      </form>
+    }
+  </div>
 </section>
