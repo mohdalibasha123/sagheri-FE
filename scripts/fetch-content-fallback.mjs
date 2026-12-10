@@ -40,9 +40,13 @@ for (const product of [...snapshot.courses, ...snapshot.bundles]) {
     !product.id ||
     typeof product.priceAmountUsd !== 'number' ||
     !Number.isInteger(product.accessMonths) ||
-    !Array.isArray(product.agenda)
+    !(Array.isArray(product.agenda) || (product.bundle === true && product.agenda == null))
   )
-    throw new Error('Launch product fields missing. Existing fallback was not overwritten.');
+    throw new Error(
+      `Invalid launch product fields for ${product.slug ?? product.id ?? 'unknown product'}. ` +
+        'Expected an ID, numeric USD price, integer accessMonths, and an agenda array ' +
+        '(optional for bundles). Existing fallback was not overwritten.',
+    );
 }
 if (snapshot.cmsPages.some((page) => page.pageKey === 'refund-policy'))
   throw new Error(

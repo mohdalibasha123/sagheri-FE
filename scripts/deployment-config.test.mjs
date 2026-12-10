@@ -7,6 +7,13 @@ import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 
 const root = process.cwd();
+test('Docker production build uses the committed snapshot without fetching the backend', async () => {
+  const dockerfile = await readFile(join(root, 'Dockerfile'), 'utf8');
+  assert.match(dockerfile, /COPY \. \./);
+  assert.match(dockerfile, /npm run build:prod/);
+  assert.doesNotMatch(dockerfile, /npm run (?:content:fallback|build:release)|node scripts\/fetch-content-fallback/);
+});
+
 const run = (script, cwd, env) =>
   new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [join(root, 'scripts', script)], {
@@ -56,7 +63,16 @@ test('production URL generation rejects localhost and does not touch the environ
 
 test('raw snapshot refresh accepts migrated content and refuses stale/enveloped data without overwriting backup', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'sagheri-fallback-test-'));
-  let payload = { schemaVersion: 1, courses: [], bundles: [], cmsPages: [] };
+  const course = {
+    id: 'course-id', slug: 'course', bundle: false,
+    priceAmountUsd: 100, accessMonths: 6, agenda: [],
+  };
+  const bundle = {
+    id: 'bundle-id', slug: 'bundle', bundle: true,
+    priceAmountUsd: 380, accessMonths: 24, includedCourseIds: [course.id], agenda: null,
+  };
+  const valid = { schemaVersion: 1, courses: [course], bundles: [bundle], cmsPages: [] };
+  let payload = valid;
   let requested = '';
   const server = createServer((request, response) => {
     requested = request.url;
@@ -71,6 +87,18 @@ test('raw snapshot refresh accepts migrated content and refuses stale/enveloped 
     assert.equal(requested, '/api/v1/cms/static-content-snapshot.json');
     const file = join(dir, 'src/assets/content-fallback.json');
     const original = await readFile(file, 'utf8');
+    assert.equal(JSON.parse(original).bundles[0].agenda, null);
+    for (const [name, changes] of [
+      ['missing USD price', { courses: [{ ...course, priceAmountUsd: undefined }] }],
+      ['invalid course agenda', { courses: [{ ...course, agenda: null }] }],
+      ['invalid bundle agenda', { bundles: [{ ...bundle, agenda: 'not an array' }] }],
+    ]) {
+      payload = { ...valid, ...changes };
+      const result = await run('fetch-content-fallback.mjs', dir, env);
+      assert.notEqual(result.code, 0, name);
+      assert.equal(await readFile(file, 'utf8'), original, name);
+    }
+    payload = valid;
     payload = { success: true, data: payload };
     const wrapped = await run('fetch-content-fallback.mjs', dir, env);
     assert.notEqual(wrapped.code, 0);
@@ -79,6 +107,10 @@ test('raw snapshot refresh accepts migrated content and refuses stale/enveloped 
     const old = await run('fetch-content-fallback.mjs', dir, env);
     assert.notEqual(old.code, 0);
     assert.equal(await readFile(file, 'utf8'), original);
+    payload = { ...valid, bundles: [{ ...bundle, agenda: undefined }] };
+    const optionalAgenda = await run('fetch-content-fallback.mjs', dir, env);
+    assert.equal(optionalAgenda.code, 0, optionalAgenda.output);
+    assert.equal('agenda' in JSON.parse(await readFile(file, 'utf8')).bundles[0], false);
   } finally {
     server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));

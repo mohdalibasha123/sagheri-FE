@@ -12,9 +12,9 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
+# Snapshot refresh is an explicit pre-commit/CI task, not a live build dependency.
 RUN API_BASE_URL="$API_BASE_URL" PAYMENT_RETURN_BASE_URL="$PAYMENT_RETURN_BASE_URL" \
     node scripts/generate-prod-env.mjs \
- && API_BASE_URL="$API_BASE_URL" npm run content:fallback \
  && npm run build:prod
 
 # Stage 2: serve static output with Nginx on Railway's PORT

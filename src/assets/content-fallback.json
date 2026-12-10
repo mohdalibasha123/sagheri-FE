@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-03T21:22:36.694112700Z",
+  "generatedAt": "2026-12-10T18:54:32.242694548Z",
   "source": "sagheri-be",
   "courses": [
     {
@@ -10,16 +10,94 @@
       "titleEn": "Preparing Before Pregnancy",
       "subtitleAr": "تغذية وفحوصات وتمارين لمرحلة ما قبل الحمل",
       "subtitleEn": "Nutrition, checks, and movement before pregnancy",
-      "descriptionAr": "تغذية سليمة، فحوصات أساسية، وتمارين تساعدك على دخول رحلة الحمل بثقة ووعي.",
-      "descriptionEn": "Nutrition, essential checks, and exercises to help you begin pregnancy with clarity and confidence.",
+      "descriptionAr": "خطوتكِ الأولى لنشأة طفل أصحّ ورحلة أمومة أكثر ثقة وجهوزية",
+      "descriptionEn": "Your first step towards a healthier child and a more confident, prepared motherhood journey.",
       "thumbnailUrl": "/images/course-1.jpg",
-      "videoPreviewUrl": "/videos/pre-pregnancy-preparation.mp4",
-      "durationMinutes": 90,
-      "lessonsCount": 8,
-      "priceAmount": 150,
+      "videoPreviewUrl": "https://res.cloudinary.com/basha-co/video/upload/f_mp4,vc_h264,ac_aac/v1796838553/sagheri-into/%D9%81%D9%8A%D8%AF%D9%8A%D9%88_%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A_%D8%B9%D9%86_%D9%83%D9%88%D8%B1%D8%B3_%D8%A7%D9%84%D8%AA%D8%AD%D8%B6%D9%8A%D8%B1_%D9%84%D9%84%D8%AD%D9%85%D9%84_vlgngk.mp4",
+      "durationMinutes": 50,
+      "lessonsCount": 11,
+      "priceAmount": 70,
       "currency": "JOD",
-      "rating": 5,
-      "reviewsCount": 42,
+      "priceAmountUsd": 100,
+      "accessMonths": 6,
+      "bundle": false,
+      "includedCourseIds": [],
+      "agenda": [
+        {
+          "titleAr": "التغذية",
+          "titleEn": "Nutrition",
+          "items": [
+            {
+              "textAr": "تغذية الـ 1000 يوم الأولى: أسرار التغذية المبكرة وكيف تؤثر قراراتكِ اليوم على صحة طفلكِ وذكائه ومناعته في المستقبل.",
+              "textEn": "The first 1,000 days: early nutrition and how today's decisions affect your child's future health, development, and immunity."
+            },
+            {
+              "textAr": "خطة الفحوصات الطبية والمكملات: الدليل الشامل للفحوصات والفيتامينات والمعادن المطلوبة قبل الحمل (كالحديد، الفوليك أسيد، فيتامين د، الغدة، وغيرها) وكيفية التعامل مع النقص.",
+              "textEn": "Medical tests and supplements: recommended tests, vitamins, and minerals before pregnancy, including iron, folic acid, vitamin D, and thyroid testing, and addressing deficiencies."
+            },
+            {
+              "textAr": "حمض الفوليك والوقاية من التشوهات: الوقاية المبكرة من تشوهات الأنبوب العصبي (NTDs)، والتوقيت والجرعة المناسبة لحالتكِ، مع أهم المصادر الغذائية الطبيعية.",
+              "textEn": "Folic acid and birth-defect prevention: early prevention of neural tube defects, appropriate timing and dosage for your circumstances, and natural food sources."
+            },
+            {
+              "textAr": "مؤشر كتلة الجسم وزيادة الوزن المثالية: معرفة وزنكِ وصحتكِ التغذوية، المعدل الطبيعي لزيادة الوزن أثناء الحمل، وكيفية تجنب مضاعفات السمنة أو نقص الوزن.",
+              "textEn": "Body mass index and appropriate weight gain: understanding your weight and nutritional health, typical pregnancy weight gain, and avoiding complications associated with excess or insufficient weight."
+            },
+            {
+              "textAr": "تأثير التدخين والبيئة المحيطة: أثر التدخين (بجميع أنواعه والسلبي منه) على الخصوبة ومضاعفات الحمل، والخطوات العملية للإقلاع.",
+              "textEn": "Smoking and environmental exposure: the effects of all forms of smoking, including passive exposure, on fertility and pregnancy, and practical steps to stop smoking."
+            },
+            {
+              "textAr": "الاستعداد النفسي والتوازن العاطفي: تفكيك المخاوف الذاتية، التوتر، ضغوطات المجتمع، وكيفية إشراك الشريك لبناء رحلة أمومة آمنة وواثقة.",
+              "textEn": "Emotional preparation: understanding fears, stress, social pressures, and involving your partner in a more confident motherhood journey."
+            },
+            {
+              "textAr": "ملفات أدوات وتقييم ذاتي: أدوات قابلة للطباعة لتقييم ومتابعة عاداتكِ الغذائية بنفسكِ خطوة بخطوة.",
+              "textEn": "Tools and self-assessment resources: printable tools to assess and monitor your eating habits step by step."
+            }
+          ]
+        },
+        {
+          "titleAr": "العلاج الطبيعي",
+          "titleEn": "Physiotherapy",
+          "items": [
+            {
+              "textAr": "فهم التغيرات الجسدية والفسيولوجية التي يمر بها الجسم قبل الحمل، وفهم تأثير هذه التغيرات على الحركة، التنفس، العضلات، الحوض، وقاع الحوض.",
+              "textEn": "Understand physical and physiological changes before pregnancy and their effects on movement, breathing, muscles, the pelvis, and pelvic floor."
+            },
+            {
+              "textAr": "التعرّف على مدى جاهزية جسمها للحمل من خلال فهم أهم عوامل الجاهزية، مثل اللياقة القلبية التنفسية، التنفس، استقرار الجذع، قاع الحوض، الحركة والمرونة، والأعراض الموجودة مسبقًا.",
+              "textEn": "Recognize physical readiness for pregnancy, including cardiorespiratory fitness, breathing, core stability, pelvic floor function, mobility, flexibility, and existing symptoms."
+            },
+            {
+              "textAr": "التعرّف على العلامات والأعراض قبل الحمل والتي قد تزداد مع الحمل التي تستدعي تقييمًا متخصصًا قبل الحمل، مثل ألم الحوض أو الظهر المستمر، تسريب البول، الشعور بالثقل في الحوض، ألم الجماع، ضعف التوازن، ضعف التحكم الحركي، الشد العضلي المزمن.",
+              "textEn": "Recognize symptoms that may worsen during pregnancy and warrant assessment beforehand, including persistent pelvic or back pain, urinary leakage, pelvic heaviness, painful intercourse, balance difficulties, reduced motor control, and chronic muscle tension."
+            },
+            {
+              "textAr": "فهم العلاقة بين التنفس، الحجاب الحاجز، عضلات البطن وقاع الحوض، وتطبيق تقنيات تنفس مناسبة تساعد على تحسين التحكم بالجذع وتقليل التوتر ودعم وظيفة قاع الحوض.",
+              "textEn": "Understand the relationship between breathing, the diaphragm, abdominal muscles, and pelvic floor, and practise breathing techniques that support core control, reduce tension, and support pelvic floor function."
+            },
+            {
+              "textAr": "تطوير الوعي بالجسم وطريقة استخدامه أثناء الأنشطة اليومية، والوعي والتحكم بعضلات قاع الحوض بما يشمل القدرة على الإنقباض والإسترخاء والتنسيق مع التنفس بدل التركيز على القوة فقط.",
+              "textEn": "Develop body awareness during daily activities and pelvic floor control, including contraction, relaxation, and coordination with breathing rather than strength alone."
+            },
+            {
+              "textAr": "اختيار نوع وشدة التمارين المناسبة لاحتياجاتها قبل الحمل بدل اتباع تمارين عامة أو عشوائية لا تناسب حالتها.",
+              "textEn": "Choose exercise types and intensity that suit individual needs before pregnancy rather than following unsuitable general routines."
+            },
+            {
+              "textAr": "التعرّف على العلامات التي تستدعي تقييمًا متخصصًا قبل البدء ببرنامج تحضير للحمل، ومعرفة متى تحتاج إلى أخصائية علاج طبيعي أو استشارة طبية.",
+              "textEn": "Recognize signs that warrant specialist assessment before a pregnancy preparation programme and when to consult a physiotherapist or physician."
+            },
+            {
+              "textAr": "بناء أساس جسدي وظيفي يساعدها على التكيف مع التغيرات التي سيحدثها الحمل وتقليل عوامل الخطر المرتبطة بالألم واضطرابات الحركة وقاع الحوض.",
+              "textEn": "Build a functional physical foundation for adapting to pregnancy changes and reducing risk factors associated with pain, movement difficulties, and pelvic floor concerns."
+            }
+          ]
+        }
+      ],
+      "rating": null,
+      "reviewsCount": 0,
       "badgeAr": "قبل الحمل",
       "badgeEn": "Before pregnancy",
       "free": false,
@@ -82,16 +160,150 @@
       "titleEn": "The Three Pregnancy Trimesters",
       "subtitleAr": "دليل واضح لكل مرحلة من الحمل",
       "subtitleEn": "A clear guide for each pregnancy stage",
-      "descriptionAr": "دروس مبسطة عن تغيرات الجسم ونمو الجنين مع إرشادات تغذية وحركة لكل مرحلة.",
-      "descriptionEn": "Clear lessons on body changes, fetal growth, nutrition, and movement in each trimester.",
+      "descriptionAr": "لرحلة حمل سلسة وأقل ألماً",
+      "descriptionEn": "For a smoother, more comfortable pregnancy.",
       "thumbnailUrl": "/images/course-2.jpg",
-      "videoPreviewUrl": "/videos/pregnancy-journey.mp4",
-      "durationMinutes": 270,
-      "lessonsCount": 12,
-      "priceAmount": 150,
+      "videoPreviewUrl": "https://res.cloudinary.com/basha-co/video/upload/f_mp4,vc_h264,ac_aac/v1796838302/sagheri-into/%D9%81%D9%8A%D8%AF%D9%8A%D9%88_%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A_%D8%B9%D9%86_%D9%83%D9%88%D8%B1%D8%B3_%D8%A7%D9%84%D8%AD%D9%85%D9%84_mvmjh2.mp4",
+      "durationMinutes": 100,
+      "lessonsCount": 17,
+      "priceAmount": 100,
       "currency": "JOD",
-      "rating": 5,
-      "reviewsCount": 38,
+      "priceAmountUsd": 140,
+      "accessMonths": 9,
+      "bundle": false,
+      "includedCourseIds": [],
+      "agenda": [
+        {
+          "titleAr": "التغذية",
+          "titleEn": "Nutrition",
+          "items": [
+            {
+              "textAr": "التغيرات الفسيولوجية والهرمونية والتغيرات الأسبوعية للرحم والجنين خلال الحمل.",
+              "textEn": "Physiological and hormonal changes and weekly changes in the uterus and baby during pregnancy."
+            },
+            {
+              "textAr": "المضاعفات الصحية الشائعة التي قد تظهر في كل ثلث من الحمل وكيفية التعامل معها.",
+              "textEn": "Common health complications that can arise in each trimester and how to address them."
+            },
+            {
+              "textAr": "الإرشادات التغذوية والتغيرات في الإحتياجات التغذوية لكل ثلث من الحمل.",
+              "textEn": "Nutritional guidance and changing nutritional requirements in each trimester."
+            },
+            {
+              "textAr": "الأطعمة الممنوعة للحفاظ على سلامة الحمل والكميات المسموحة من الكافيين.",
+              "textEn": "Foods to avoid for pregnancy safety and permitted caffeine quantities."
+            },
+            {
+              "textAr": "معدلات زيادة الوزن الطبيعية خلال الحمل وحساب مؤشر كتلة الجسم.",
+              "textEn": "Typical pregnancy weight gain and calculating body mass index."
+            },
+            {
+              "textAr": "الفيتامينات والمعادن التفصيلية التي تحتاجها الحامل (حمض الفوليك، الكالسيوم، فيتامين د، وغيرها ) والتفاعلات الدوائية والتوقيت المناسب لأخذ كل مكمل غذائي.",
+              "textEn": "Detailed vitamin and mineral needs, including folic acid, calcium, and vitamin D, medication interactions, and supplement timing."
+            },
+            {
+              "textAr": "التدخين ومخاطره على الأم والجنين.",
+              "textEn": "Smoking and its risks for the mother and baby."
+            },
+            {
+              "textAr": "المهارات التي يشكلها الجنين في كل ثلث من الحمل للتحضر للرضاعة الطبيعية (المص والبلع وحاسة التذوق).",
+              "textEn": "Skills the baby develops in each trimester in preparation for breastfeeding, including sucking, swallowing, and taste."
+            },
+            {
+              "textAr": "تقييم الحميات الغذائية الشائعة خلال الحمل (حمية البحر المتوسط، النظام النباتي، الكيتو، الخالي من الجلوتين، حمية السكري، الصيام المتقطع).",
+              "textEn": "Assessing common diets during pregnancy, including Mediterranean, vegetarian, ketogenic, gluten-free, diabetes diets, and intermittent fasting."
+            },
+            {
+              "textAr": "علامات المخاض والولادة وأفكار لتعزيز الراحة.",
+              "textEn": "Signs of labour and birth and ideas for improving comfort."
+            },
+            {
+              "textAr": "التحضير للرضاعة الطبيعية وفسيولوجية تجهز الثدي لمرحلة الرضاعة الطبيعية خلال الحمل.",
+              "textEn": "Preparing for breastfeeding and physiological breast changes during pregnancy."
+            },
+            {
+              "textAr": "تجميع حليب اللبأ (Colostrum harvesting) قبل الولادة: الإيجابيات، السلبيات، والتحذيرات الطبية.",
+              "textEn": "Antenatal colostrum harvesting: benefits, drawbacks, and medical cautions."
+            },
+            {
+              "textAr": "معايير اختيار المستشفى الصديق للطفل وتجهيز حقيبة الولادة وأنواع الشفاطات.",
+              "textEn": "Choosing a baby-friendly hospital, preparing a hospital bag, and understanding breast pump types."
+            },
+            {
+              "textAr": "الدعم النفسي خلال فترة الحمل و قبل الولادة والتغلب على الخوف من الأمومة والولادة.",
+              "textEn": "Emotional support during pregnancy and before birth, and addressing fears about motherhood and childbirth."
+            }
+          ]
+        },
+        {
+          "titleAr": "العلاج الطبيعي",
+          "titleEn": "Physiotherapy",
+          "items": [
+            {
+              "textAr": "فهم التغيرات الفسيولوجية والهرمونية التي تحدث خلال كل ثلث من الحمل وتأثيرها على الحركة، الوضعية، التنفس، العضلات والمفاصل.",
+              "textEn": "Understand physiological and hormonal changes in each trimester and their effects on movement, posture, breathing, muscles, and joints."
+            },
+            {
+              "textAr": "التمييز بين التغيرات الطبيعية المصاحبة للحمل والأعراض التي تستدعي التوقف عن النشاط واستشارة المختص.",
+              "textEn": "Distinguish typical pregnancy changes from symptoms requiring you to stop activity and consult a specialist."
+            },
+            {
+              "textAr": "فهم أهمية الحركة والنشاط البدني الآمن خلال الحمل، وتعديل شدة ونوع النشاط بما يتناسب مع مرحلة الحمل وقدرة الجسم.",
+              "textEn": "Understand safe physical activity during pregnancy and adapt its type and intensity to the pregnancy stage and physical capacity."
+            },
+            {
+              "textAr": "تطبيق مبادئ الحركة الصحيحة وميكانيكية الجسم في الأنشطة اليومية مثل الجلوس، الوقوف، النهوض من السرير، الانحناء وتغيير الوضعيات.",
+              "textEn": "Apply appropriate movement and body mechanics to sitting, standing, getting out of bed, bending, and changing position."
+            },
+            {
+              "textAr": "اختيار وتطبيق تمارين آمنة ومناسبة لكل مرحلة من مراحل الحمل بهدف تحسين الحركة، الثبات، القوة والتحمل دون إجهاد زائد.",
+              "textEn": "Choose safe exercises for each pregnancy stage to improve mobility, stability, strength, and endurance without excessive strain."
+            },
+            {
+              "textAr": "استخدام تقنيات التنفس الحجابي والتنفس ثلاثي الأبعاد لتحسين حركة القفص الصدري، تنظيم الجهد ودعم التنسيق بين الحجاب الحاجز وعضلات البطن وقاع الحوض.",
+              "textEn": "Use diaphragmatic and three-dimensional breathing to improve rib-cage movement, regulate effort, and coordinate the diaphragm, abdominal muscles, and pelvic floor."
+            },
+            {
+              "textAr": "تطوير الوعي بعضلات قاع الحوض والقدرة على التمييز بين الانقباض والاسترخاء، مع فهم دورها في دعم الحمل، التحكم بالمثانة والاستعداد للولادة.",
+              "textEn": "Develop awareness of pelvic floor contraction and relaxation and its role in pregnancy support, bladder control, and birth preparation."
+            },
+            {
+              "textAr": "تطبيق تمارين التفعيل اللطيف لعضلات الـجذع وقاع الحوض بطريقة تتناسب مع التغيرات الجسدية خلال الحمل.",
+              "textEn": "Practise gentle core and pelvic floor activation adapted to physical changes during pregnancy."
+            },
+            {
+              "textAr": "التعامل مع الأعراض الشائعة مثل آلام أسفل الظهر والحوض، التعب، التورم وضيق النفس من خلال الحركة والتمارين والتعديلات المناسبة.",
+              "textEn": "Address common symptoms such as lower-back and pelvic pain, fatigue, swelling, and breathlessness through movement, exercise, and appropriate adjustments."
+            },
+            {
+              "textAr": "المحافظة على الحركة والمرونة والثبات مع تقدم الحمل والتغير التدريجي في مركز ثقل الجسم وحجم البطن.",
+              "textEn": "Maintain mobility, flexibility, and stability as pregnancy progresses and the centre of gravity and abdominal size change."
+            },
+            {
+              "textAr": "تعلم أوضاع وحركات مناسبة خلال الثلث الثالث من الحمل تساعد على تحسين حركة الحوض، تخفيف الضغط والألم والاستعداد للحركة أثناء المخاض.",
+              "textEn": "Learn positions and movements during the third trimester that improve pelvic mobility, relieve pressure and pain, and prepare for movement during labour."
+            },
+            {
+              "textAr": "تطبيق تقنيات التنفس والاسترخاء والحركة التي يمكن استخدامها أثناء المخاض للمساعدة على التحكم بالجهد والألم والحفاظ على استرخاء قاع الحوض.",
+              "textEn": "Practise breathing, relaxation, and movement techniques for managing effort and pain during labour while maintaining pelvic floor relaxation."
+            },
+            {
+              "textAr": "التعرف على الوضعيات والحركات المختلفة التي يمكن استخدامها أثناء المخاض، مثل القرفصاء المدعوم، الميل للأمام، الوضع الجانبي، الاندفاع والركوع على أربع، واختيار الأنسب حسب الحالة.",
+              "textEn": "Recognize labour positions such as supported squatting, forward leaning, side lying, lunging, and being on hands and knees, and choose according to individual circumstances."
+            },
+            {
+              "textAr": "فهم أهمية الاسترخاء والحركة الحرة للحوض خلال الولادة، وكيفية استخدام الجاذبية والحركة كجزء من الاستعداد للولادة.",
+              "textEn": "Understand relaxation and unrestricted pelvic movement during birth, and how gravity and movement can support birth preparation."
+            },
+            {
+              "textAr": "بناء خطة حركة وتمارين أكثر وعيًا وأمانًا تتناسب مع كل مرحلة من مراحل الحمل، بما يساعد السيدة على الدخول إلى الولادة وهي أكثر وعيًا بجسمها وقدرتها على الحركة.",
+              "textEn": "Build an informed, safer movement and exercise plan for each pregnancy stage, supporting greater body awareness and confidence in movement at birth."
+            }
+          ]
+        }
+      ],
+      "rating": null,
+      "reviewsCount": 0,
       "badgeAr": "الحمل",
       "badgeEn": "Pregnancy",
       "free": false,
@@ -159,16 +371,174 @@
       "titleEn": "Postpartum and Breastfeeding",
       "subtitleAr": "رضاعة وعناية وتعاف في الأشهر الأولى",
       "subtitleEn": "Feeding, care, and recovery in the first months",
-      "descriptionAr": "كل ما تحتاجينه عن الرضاعة الطبيعية، العناية بالطفل، والتعافي الجسدي والنفسي.",
-      "descriptionEn": "Everything you need about breastfeeding, baby care, and physical and emotional recovery.",
+      "descriptionAr": "دليلك الشامل لرحلة التعافي بعد الولادة، الرضاعة طبيعية بسلاسة، ومواجهة تحديات الربع الرابع من الحمل.",
+      "descriptionEn": "Your comprehensive guide to postpartum recovery, smoother breastfeeding, and the challenges of the fourth trimester.",
       "thumbnailUrl": "/images/course-3.jpg",
-      "videoPreviewUrl": "/videos/postpartum-breastfeeding-baby-care.mp4",
-      "durationMinutes": 240,
+      "videoPreviewUrl": "https://res.cloudinary.com/basha-co/video/upload/f_mp4,vc_h264,ac_aac/v1796838273/sagheri-into/%D9%81%D9%8A%D8%AF%D9%8A%D9%88_%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D9%8A_%D9%84%D9%83%D9%88%D8%B1%D8%B3_%D9%85%D8%A7_%D8%A8%D8%B9%D8%AF_%D8%A7%D9%84%D9%88%D9%84%D8%A7%D8%AF%D8%A9_btwi9r.mp4",
+      "durationMinutes": 126,
       "lessonsCount": 15,
       "priceAmount": 150,
       "currency": "JOD",
-      "rating": 5,
-      "reviewsCount": 45,
+      "priceAmountUsd": 211,
+      "accessMonths": 7,
+      "bundle": false,
+      "includedCourseIds": [],
+      "agenda": [
+        {
+          "titleAr": "التغذية",
+          "titleEn": "Nutrition",
+          "items": [
+            {
+              "textAr": "الثلث الرابع من الحمل يطلق هذا الاسم على أول 3 شهور بعد الولادة لأهميتها وأثرها الكبير في صحة الطفل والأم.",
+              "textEn": "The fourth trimester: the first three months after birth and their importance for maternal and infant health."
+            },
+            {
+              "textAr": "أهمية حليب الأم والرضاعة الطبيعية للأم والطفل ومقارنته بالحليب الصناعي.",
+              "textEn": "The importance of breast milk and breastfeeding for mother and baby compared with formula."
+            },
+            {
+              "textAr": "فوائد الرضاعة للأم والطفل: الرضاعة الطبيعية هي نظام غذائي ومناعي ذكي ومتكامل يمتد أثره لحماية صحة الطفل وتطوير قدراته العصبية والإدراكية، مع تعزيز تعافي الأم وحمايتها من الأمراض على المدى الطويل.",
+              "textEn": "Benefits for mother and baby: breastfeeding as an integrated nutritional and immune system supporting child health, neurological and cognitive development, maternal recovery, and long-term health."
+            },
+            {
+              "textAr": "الحالات التي تتطلب تحويل الطفل للحليب الصناعي كخيار بديل وحلاً استثنائياً للحالات المرضية الاستثنائية للطفل أو الأم.",
+              "textEn": "Exceptional medical circumstances affecting the mother or baby in which formula becomes an alternative."
+            },
+            {
+              "textAr": "التلامس الجلدي المباشر ورعاية الكنغر (Kangaroo Mother Care) مفهومه وفوائده.",
+              "textEn": "Skin-to-skin contact and kangaroo mother care: concepts and benefits."
+            },
+            {
+              "textAr": "الساعة الذهبية ومراحل الرضعة الأولى و المراحل التي يمر بها الطفل بعد الولادة خلال الرضعة الأولى.",
+              "textEn": "The golden hour and the stages of the baby's first breastfeed after birth."
+            },
+            {
+              "textAr": "آلية إنتاج الحليب ومراحله والالتقام الصحيح ووضعيات الرضاعة الصحيحة.",
+              "textEn": "Milk production and its stages, effective attachment, and breastfeeding positions."
+            },
+            {
+              "textAr": "علامات الالتقام الصحيح والإلتقام الخاطئ للطفل أثناء الرضاعة.",
+              "textEn": "Signs of effective and ineffective attachment during breastfeeding."
+            },
+            {
+              "textAr": "مؤشرات الشبع والجوع عند الطفل ومؤشرات الخطورة للأم والطفل خلال مرحلة النفاس.",
+              "textEn": "Infant hunger and fullness cues and warning signs for mother and baby during the postpartum period."
+            },
+            {
+              "textAr": "الإحتياجات التغذوية للمرضع والأطعمة المدرة للحليب.",
+              "textEn": "Nutritional requirements while breastfeeding and foods associated with milk production."
+            },
+            {
+              "textAr": "الخرافات والأخطاء الشائعة حول الرضاعة الطبيعية.",
+              "textEn": "Common breastfeeding myths and mistakes."
+            },
+            {
+              "textAr": "الطريقة الصحيحة للتعامل مع اليرقان عند الرضع خلال مرحلة الرضاعة الطبيعية.",
+              "textEn": "Appropriate approaches to infant jaundice during breastfeeding."
+            },
+            {
+              "textAr": "شفط الحليب وتخزينه وإستخدامه لاحقاً وطريقة تحديد جهاز الشفط المناسب لكل أم.",
+              "textEn": "Expressing, storing, and later using breast milk, and choosing a suitable breast pump."
+            },
+            {
+              "textAr": "مواضيع مختلفة تهم الأمهات خلال مرحلة الرضاعة الطبيعية (مثل الصيام خلال الرضاعة الطبيعية وممارسة التمارين الرياضية).",
+              "textEn": "Topics relevant to breastfeeding mothers, including fasting and physical exercise."
+            },
+            {
+              "textAr": "الحالات الصحية الخاصة للرضع مثل الحساسيات التغذوية والإرتجاع المريئي.",
+              "textEn": "Specific infant health conditions, including food allergies and reflux."
+            },
+            {
+              "textAr": "طفرات النمو عند الرضع وطريقة التعامل معها.",
+              "textEn": "Infant growth spurts and how to respond to them."
+            },
+            {
+              "textAr": "طرق مختلفة لمساعدة الرضيع على التجشؤ ومساجات لتخفيف المغض.",
+              "textEn": "Burping techniques and massage to help relieve infant colic."
+            },
+            {
+              "textAr": "نوم الرضيع الآمن وعد ساعات النوم الطبيعية حسب المرحلة العمرية.",
+              "textEn": "Safe infant sleep and typical sleep duration by developmental stage."
+            },
+            {
+              "textAr": "التغذية التكميلية، كيفية البدء بشكل صحيح وإختبار الحساسية (عدد الوجبات، كمية الوجبات، أنواع الأغذية المسموحة والممنوعة).",
+              "textEn": "Complementary feeding: starting appropriately and introducing allergens, including meal frequency, quantities, and suitable and unsuitable foods."
+            }
+          ]
+        },
+        {
+          "titleAr": "العلاج الطبيعي",
+          "titleEn": "Physiotherapy",
+          "items": [
+            {
+              "textAr": "فهم التغيرات الجسدية والعضلية والعصبية التي تحدث خلال الأسابيع الأولى بعد الولادة وتأثيرها على الحركة والوظائف اليومية.",
+              "textEn": "Understand physical, muscular, and neurological changes in the first weeks after birth and their effects on movement and daily function."
+            },
+            {
+              "textAr": "فهم مفهوم الثلث الرابع (أول 12 أسبوعاً بعد الولادة) وأهمية اعتباره مرحلة لإعادة بناء الجسم واستعادة الوظيفة، وليس مجرد فترة للتعافي من الولادة.",
+              "textEn": "Understand the fourth trimester, the first 12 weeks after birth, as a period of rebuilding the body and restoring function, not only recovering from birth."
+            },
+            {
+              "textAr": "معرفة متى وكيف تبدأ الحركة والتمارين بعد الولادة، وكيفية التدرج في النشاط حسب نوع الولادة، مرحلة التعافي والحالة الصحية.",
+              "textEn": "Understand when and how to begin movement and exercise after birth, adapting progression to delivery type, recovery stage, and health."
+            },
+            {
+              "textAr": "تطبيق تمارين التنفس والتفعيل اللطيف لعضلات قاع الحوض والجذع في المرحلة المبكرة بعد الولادة.",
+              "textEn": "Practise breathing and gentle pelvic floor and core activation early after birth."
+            },
+            {
+              "textAr": "استعادة الوعي والتنسيق بين الحجاب الحاجز، عضلات البطن العميقة وقاع الحوض كخطوة أساسية للعودة إلى الحركة والتمارين.",
+              "textEn": "Restore awareness and coordination of the diaphragm, deep abdominal muscles, and pelvic floor as a foundation for returning to movement and exercise."
+            },
+            {
+              "textAr": "تطبيق تمارين حركة بسيطة وآمنة لتحسين الدورة الدموية، تقليل التيبس واستعادة الحركة تدريجياً في الأيام والأسابيع الأولى.",
+              "textEn": "Practise simple, safe movements to support circulation, reduce stiffness, and gradually restore movement during the first days and weeks."
+            },
+            {
+              "textAr": "التعرف على الطريقة الصحيحة للتدرج من التمارين البسيطة إلى تمارين تقوية الـجذع، الحوض والعضلات الداعمة بعد اكتمال الاستشفاء والحصول على الموافقة الطبية المناسبة.",
+              "textEn": "Understand appropriate progression from simple exercises to strengthening the core, pelvis, and supporting muscles after adequate recovery and appropriate medical clearance."
+            },
+            {
+              "textAr": "تطبيق تمارين مناسبة لاستعادة قوة وتحكم عضلات الجذع والحوض.",
+              "textEn": "Practise exercises to restore core and pelvic strength and control."
+            },
+            {
+              "textAr": "فهم أهمية تدريب قاع الحوض على الانقباض والاسترخاء، وليس التركيز على التقوية فقط، مع معرفة دوره في دعم الحوض والتحكم بالمثانة.",
+              "textEn": "Understand pelvic floor contraction and relaxation, rather than strengthening alone, and their role in pelvic support and bladder control."
+            },
+            {
+              "textAr": "تطبيق مبادئ الحركة الصحيحة في الأنشطة اليومية بعد الولادة، مثل النهوض من السرير، حمل الطفل، الرضاعة وتغيير الوضعيات، بهدف تقليل الضغط على البطن والظهر والحوض.",
+              "textEn": "Apply appropriate movement to getting out of bed, carrying the baby, breastfeeding, and changing positions to reduce abdominal, back, and pelvic pressure."
+            },
+            {
+              "textAr": "تحسين وضعية الجسم أثناء الرضاعة وحمل الطفل وتقليل الإجهاد الناتج عن الانحناء لفترات طويلة.",
+              "textEn": "Improve posture during breastfeeding and carrying the baby and reduce strain associated with prolonged bending."
+            },
+            {
+              "textAr": "التعرف على الأعراض الشائعة بعد الولادة مثل السلس البولي، الشعور بالثقل أو الضغط في الحوض، ضعف عضلات البطن، وآلام الظهر، وفهم متى تحتاج هذه الأعراض إلى تقييم متخصص.",
+              "textEn": "Recognize common postpartum symptoms such as urinary leakage, pelvic heaviness or pressure, abdominal weakness, and back pain, and when specialist assessment is needed."
+            },
+            {
+              "textAr": "التعرف على علامات التحذير التي تستدعي إيقاف النشاط وطلب التقييم الطبي أو العلاج الطبيعي.",
+              "textEn": "Recognize warning signs requiring you to stop activity and seek medical or physiotherapy assessment."
+            },
+            {
+              "textAr": "فهم متى يكون العلاج الطبيعي مناسباً بعد الولادة، وكيف يمكن أن يساعد في الوقاية من المضاعفات واستعادة القوة والوظيفة.",
+              "textEn": "Understand when postpartum physiotherapy is appropriate and how it can support prevention, strength, and functional recovery."
+            },
+            {
+              "textAr": "بناء خطة تدريجية للعودة إلى النشاط اليومي والتمارين بعد الولادة، بما يتناسب مع احتياجات الجسم وأهداف الأم.",
+              "textEn": "Build a gradual return to daily activities and exercise that suits the body's needs and the mother's goals."
+            },
+            {
+              "textAr": "الخروج بفهم واضح بأن التعافي بعد الولادة عملية تدريجية وليست سباقاً، وأن الهدف هو استعادة الحركة والقوة والثقة بالجسم بطريقة آمنة ومستدامة.",
+              "textEn": "Understand recovery after birth as a gradual process, not a race, focused on restoring movement, strength, and confidence safely and sustainably."
+            }
+          ]
+        }
+      ],
+      "rating": null,
+      "reviewsCount": 0,
       "badgeAr": "بعد الولادة",
       "badgeEn": "Postpartum",
       "free": false,
@@ -252,6 +622,41 @@
       ]
     }
   ],
+  "bundles": [
+    {
+      "id": "10000000-0000-0000-0000-000000000004",
+      "slug": "complete-motherhood-bundle",
+      "titleAr": "البكج الكامل",
+      "titleEn": "Complete Course Bundle",
+      "subtitleAr": null,
+      "subtitleEn": null,
+      "descriptionAr": "جميع كورسات صغيري: التحضير للحمل، الحمل، وما بعد الولادة والرضاعة الطبيعية.",
+      "descriptionEn": "All Sagheri courses: pregnancy preparation, pregnancy, and postpartum recovery and breastfeeding.",
+      "thumbnailUrl": "/images/course-3.jpg",
+      "videoPreviewUrl": null,
+      "durationMinutes": 276,
+      "lessonsCount": 43,
+      "priceAmount": 270,
+      "currency": "JOD",
+      "priceAmountUsd": 380,
+      "accessMonths": 24,
+      "bundle": true,
+      "includedCourseIds": [
+        "10000000-0000-0000-0000-000000000001",
+        "10000000-0000-0000-0000-000000000002",
+        "10000000-0000-0000-0000-000000000003"
+      ],
+      "agenda": null,
+      "rating": null,
+      "reviewsCount": 0,
+      "badgeAr": null,
+      "badgeEn": null,
+      "free": false,
+      "displayOrder": 4,
+      "outcomes": [],
+      "lessons": []
+    }
+  ],
   "specialists": [
     {
       "id": "20000000-0000-0000-0000-000000000001",
@@ -261,7 +666,7 @@
       "titleEn": "Nutritionist and International Board Certified Lactation Consultant (IBCLC)",
       "bioAr": "<p>بيان القضماني أخصائية تغذية واستشارية رضاعة طبيعية معتمدة دولياً (IBCLC) تجمع في أسلوبها الاستشاري بين خبرتها الميدانية العميقة التي تمتد لأكثر من 7 سنوات، والفهم المتكامل لتغذية الأم والطفل، والرضاعة الطبيعية، والصحة المجتمعية.</p>\n\n<p>يركّز عملها على مساعدة الأمهات في فهم احتياجاتهم التغذوية خلال مرحلة التحضير للحمل، الحمل، والرضاعة الطبيعية. إضافة إلى فهم إحتياجات أطفالهن التغذوية خلال أول 1000 يوم من حياتهم (منذ الحمل وحتى عمر سنتين)، والتعامل مع مجموعة واسعة من التحديات، مثل صعوبات الرضاعة الطبيعية، آلام الحلمة، زيادة أو نقص إدرار الحليب، رفض الثدي، مرحلة إدخال الطعام التكميلية للرضيع، والفطام.</p>\n\n<p>تؤمن بيان بأن التثقيف المبكر حول مرحلة الحمل والرضاعة يساعد في تهيئة الأم لهذه المرحلة الحساسة، كما يساهم في تفادي الأخطاء الشائعة خلال رحلة الرضاعة الطبيعية التي قد تجعل الأم تتخذ قرار الفطام مبكراً.</p>\n\n<p>كما يجمع أسلوبها في الإستشارات على التقييم الشامل للأم والطفل لتصميم خطة مناسبة لكل حالة بشكل منفصل مع مراعاة إختلاف الإحتياجات التغذوية، منحنى النمو الخاص بكل طفل، والرغبات الشخصية لكل عائلة، مع المتابعة والتوجيه لكل حالة لفترة محددة بعد الإستشارة.</p>\n\n<p>حصلت على تدريبات وشاركت في مؤتمرات عالمية متخصصة في مجالات الرضاعة الطبيعية للإطلاع أحدث الدراسات والتقنيات فيما يخص مرحلة الرضاعة الطبيعي.</p>\n\n<blockquote>«ثقتكِ بنفسكِ وفهمكِ لاحتياجات طفلكِ هما جوهر رحلة الأمومة الناجحة.»</blockquote>\n\n<h3>لماذا تحجزين إستشارة معي؟</h3>\n\n<ul>\n<li><strong>خبرة متخصصة ومعتمدة دولياً:</strong> أقدم لكِ المعرفة والخبرة كاستشارية IBCLC معتمدة مع سنوات من العمل الميداني مع أمهات من مختلف الخلفيات.</li>\n<li><strong>نظرة شاملة:</strong> لا ننظر للرضاعة والتغذية كأرقام فقط، بل كرحلة مترابطة تشمل صحتكِ النفسية والجسدية وراحة طفلكِ.</li>\n<li><strong>معلومات واضحة وعملية:</strong> أحوّل التوصيات العلمية والطبية المعقدة إلى خطوات بسيطة وحلول يومية سهلة التطبيق.</li>\n<li><strong>خطة مخصصة لكل أم وطفل:</strong> كل تجربة أمومة هي تجربة فريدة، ولذلك أصمم خطة الدعم لتناسب ظروفكِ واحتياجات طفلكِ الخاصة.</li>\n<li><strong>التثقيف جزء من الحل:</strong> هدفي ليس فقط حل المشكلة الحالية، بل إكسابكِ المعرفة والثقة لتتعاملي مع أي تحدٍّ مستقبلي براحة بال.</li>\n</ul>\n\n<h3>هل تحتاجين إلى دعم فردي ومباشر؟</h3>\n\n<p>أحياناً تكون المعلومات العامة بداية جيدة، لكن قد تحتاجين إلى تقييم شخصي ومتابعة دقيقة لمساعدتكِ أنتِ وطفلكِ بشكل خاص.</p>\n\n<p>إذا كنتِ تبحثين عن توجيه مخصص يناسب حالتكِ، يمكنكِ حجز جلسة استشارية فردية للحصول على تقييم شامل وخطة عمل مخصصة لرحلتكِ.</p>",
       "bioEn": "<p>Bayan Al-Qadamani is a nutritionist and International Board Certified Lactation Consultant (IBCLC). Her approach combines more than seven years of hands-on experience with a comprehensive understanding of maternal and child nutrition, breastfeeding, and community health.</p>\n\n<p>She helps mothers understand their nutritional needs before pregnancy, during pregnancy, and while breastfeeding, as well as their children&#39;s nutritional needs during the first 1,000 days, from pregnancy to age two. She supports families with breastfeeding difficulties, nipple pain, oversupply or low milk supply, breast refusal, introducing complementary foods, and weaning.</p>\n\n<p>Bayan believes that early pregnancy and breastfeeding education helps mothers prepare for this sensitive stage and avoid common difficulties that may lead to early weaning.</p>\n\n<p>Her consultations include a comprehensive assessment of mother and child and an individual plan that considers nutritional needs, each child&#39;s growth curve, and family preferences. Follow-up and guidance are provided for a defined period after the consultation.</p>\n\n<p>She has completed training and attended international breastfeeding conferences to keep up with current research and techniques.</p>\n\n<blockquote>“Your confidence in yourself and your understanding of your baby&#39;s needs are at the heart of a successful motherhood journey.”</blockquote>\n\n<h3>Why book a consultation with me?</h3>\n\n<ul>\n<li><strong>Internationally certified expertise:</strong> I bring my knowledge as an IBCLC consultant and years of hands-on experience with mothers from different backgrounds.</li>\n<li><strong>A comprehensive perspective:</strong> Breastfeeding and nutrition are more than numbers. They are a connected journey involving your emotional and physical health and your baby&#39;s comfort.</li>\n<li><strong>Clear, practical information:</strong> I turn complex scientific and medical recommendations into simple steps and everyday solutions.</li>\n<li><strong>An individual plan for each mother and child:</strong> Every motherhood experience is unique, so I tailor support to your circumstances and your baby&#39;s needs.</li>\n<li><strong>Education is part of the solution:</strong> My aim is to address your current concern and help you gain the knowledge and confidence to handle future challenges.</li>\n</ul>\n\n<h3>Do you need direct, individual support?</h3>\n\n<p>General information can be a helpful start, but you and your baby may benefit from an individual assessment and careful follow-up.</p>\n\n<p>Book an individual consultation for a comprehensive assessment and a plan tailored to your circumstances and journey.</p>",
-      "imageUrl": "/images/specialist-1.jpg",
+      "imageUrl": "/images/specialists/bayan.jpeg",
       "specialty": "LACTATION",
       "specialties": [
         {
@@ -317,11 +722,11 @@
       "id": "20000000-0000-0000-0000-000000000002",
       "nameAr": "ولاء المغربي",
       "nameEn": "Walaa Al-Maghrabi",
-      "titleAr": "أخصائية علاج طبيعي في صحة المرأة وصحة الحوض",
-      "titleEn": "Women's Health and Pelvic Health Physiotherapist",
+      "titleAr": "أخصائية في صحة المرأة وصحة الحوض",
+      "titleEn": "Specialist in Women's Health and Pelvic Health",
       "bioAr": "<p>ولاء المغربي أخصائية علاج طبيعي مرخّصة، متخصصة في صحة المرأة وصحة الحوض، وتجمع في أسلوبها العلاجي بين خبرتها في صحة المرأة والفهم المتكامل للجهاز العضلي الهيكلي ومنطقة الحوض وأسفل الظهر.</p>\n\n<p>يركّز عملها على مساعدة النساء في فهم أجسامهن والتعامل مع مجموعة واسعة من المشكلات، مثل مشكلات عضلات قاع الحوض، آلام الحوض، التغيرات المرتبطة بالحمل، التعافي بعد الولادة، مشكلات التحكم بالمثانة والأمعاء، انفصال عضلات البطن، والمشكلات العضلية الهيكلية المرتبطة بالحوض وأسفل الظهر.</p>\n\n<p>تؤمن ولاء بأن التعامل مع المشكلة لا يجب أن يقتصر على الأعراض فقط، لذلك تعتمد على نظرة شاملة ومخصصة لكل سيدة، مع فهم العلاقة بين عضلات قاع الحوض، والتنفس، وعضلات البطن، والعمود الفقري، والحوض، والوركين، وطريقة الحركة.</p>\n\n<p>ويجمع أسلوبها العلاجي بين التقييم السريري، والتمارين العلاجية، وتدريب الحركة والتحكم الحركي، وتنظيم التنفس والضغط داخل البطن، والعلاج اليدوي عند الحاجة، والتثقيف الصحي.</p>\n\n<p>كما حصلت على تدريبات متخصصة في مجالات صحة المرأة، وصحة الحوض، وآلام الحوض، وتنظيم الضغط داخل البطن والحوض، وانفصال عضلات البطن، واستقرار الجذع، ومشكلات مفاصل الحوض، والميكانيكا الحيوية، وإعادة تأهيل الحركة.</p>\n\n<p>إلى جانب عملها السريري، تهتم ولاء بشكل خاص بتثقيف النساء حول أجسامهن وصحتهن، وتحرص على تقديم المعلومات الصحية بطريقة بسيطة وواضحة تساعد المرأة على فهم ما يحدث في جسمها وما يمكنها فعله لتحسين صحتها.</p>\n\n<p>من خلال الإستشارة، تهدف ولاء إلى تقديم معلومات موثوقة، واضحة، وعملية تساعدكِ على فهم جسمك بشكل أفضل، والتعرف على ما قد تمرين به، ومعرفة الخطوات التي يمكنكِ اتخاذها نحو صحة أفضل.</p>\n\n<blockquote>«فهمكِ لجسمك هو أول خطوة للعناية به.»</blockquote>\n\n<h3>لماذا تتعلمين معي؟</h3>\n\n<ul>\n<li><strong>خبرة متخصصة في صحة المرأة:</strong> أقدّم لكِ المعرفة من منظور أخصائية علاج طبيعي تعمل في مجال صحة المرأة وصحة الحوض.</li>\n<li><strong>نظرة شاملة للجسم:</strong> لا ننظر إلى المشكلة بمعزل عن باقي الجسم، بل نفهم العلاقة بين الحوض، وقاع الحوض، والبطن، والتنفس، والظهر، والوركين والحركة.</li>\n<li><strong>معلومات واضحة وعملية:</strong> أحوّل المعلومات الطبية إلى شرح بسيط وسهل الفهم، حتى تتمكني من فهم جسمك والاستفادة مما تتعلمينه في حياتك اليومية.</li>\n<li><strong>نهج مخصص لكل سيدة:</strong> كل جسم مختلف، لذلك أؤمن بأن فهم احتياجاتك وأعراضك هو الأساس للوصول إلى الطريقة الأنسب لمساعدتكِ.</li>\n<li><strong>تثقيفك جزء من العلاج:</strong> هدفي ليس فقط أن أساعدكِ في التعامل مع المشكلة، وإنما أن تفهمي ما يحدث في جسمك ولماذا يحدث وماذا يمكنكِ أن تفعلي حياله.</li>\n</ul>\n\n<h3>هل تحتاجين إلى دعم فردي؟</h3>\n\n<p>أحيانًا تكون المعلومات العامة بداية جيدة، لكن قد تحتاجين إلى تقييم وفهم أكثر تفصيلًا لما يحدث معكِ.</p>\n\n<p>إذا كنتِ تبحثين عن توجيه شخصي يناسب حالتك واحتياجاتك، يمكنكِ حجز جلسة فردية مع ولاء للحصول على تقييم وإرشاد مخصص لصحتكِ.</p>",
       "bioEn": "<p>Walaa Al-Maghrabi is a licensed physiotherapist specializing in women&#39;s health and pelvic health. Her approach combines experience in women&#39;s health with a comprehensive understanding of the musculoskeletal system, pelvis, and lower back.</p>\n\n<p>She helps women understand their bodies and manage pelvic floor concerns, pelvic pain, pregnancy-related changes, postpartum recovery, bladder and bowel control difficulties, abdominal separation, and musculoskeletal conditions affecting the pelvis and lower back.</p>\n\n<p>Walaa believes care should go beyond symptoms. She takes an individual, comprehensive approach that considers the connections between the pelvic floor, breathing, abdominal muscles, spine, pelvis, hips, and movement.</p>\n\n<p>Her approach combines clinical assessment, therapeutic exercise, movement and motor-control training, breathing and abdominal pressure management, manual therapy when needed, and health education.</p>\n\n<p>She has completed specialized training in women&#39;s health, pelvic health and pain, abdominal and pelvic pressure management, abdominal separation, core stability, pelvic joint conditions, biomechanics, and movement rehabilitation.</p>\n\n<p>Alongside her clinical work, Walaa is particularly interested in helping women learn about their bodies and health. She presents information clearly and simply so women can understand what is happening in their bodies and what they can do to support their health.</p>\n\n<p>Through consultation, she aims to offer reliable, clear, practical information that helps you understand your body, recognize what you may be experiencing, and identify steps toward better health.</p>\n\n<blockquote>“Understanding your body is the first step toward caring for it.”</blockquote>\n\n<h3>Why learn with me?</h3>\n\n<ul>\n<li><strong>Specialist experience in women&#39;s health:</strong> I share knowledge from the perspective of a physiotherapist working in women&#39;s health and pelvic health.</li>\n<li><strong>A whole-body perspective:</strong> We consider the connections between the pelvis, pelvic floor, abdomen, breathing, back, hips, and movement rather than viewing a concern in isolation.</li>\n<li><strong>Clear, practical information:</strong> I turn medical information into simple explanations that help you understand your body and apply what you learn to everyday life.</li>\n<li><strong>An individual approach:</strong> Every body is different. Understanding your needs and symptoms is the foundation for finding the most appropriate support.</li>\n<li><strong>Education is part of treatment:</strong> My aim is to help you address your concern and understand what is happening in your body, why it happens, and what you can do about it.</li>\n</ul>\n\n<h3>Do you need individual support?</h3>\n\n<p>General information can be a helpful start, but you may need a more detailed assessment and understanding of your own circumstances.</p>\n\n<p>Book an individual session with Walaa for an assessment and guidance tailored to your health and needs.</p>",
-      "imageUrl": "/images/specialist-2.jpg",
+      "imageUrl": "/images/specialists/walaa.jpeg",
       "specialty": "PHYSIOTHERAPY",
       "specialties": [
         {
@@ -431,22 +836,6 @@
       "displayOrder": 2
     },
     {
-      "id": "30000000-0000-0000-0000-000000000003",
-      "questionAr": "متى أبدأ تغذية الطفل؟",
-      "questionEn": "When should I start feeding my baby solids?",
-      "answerAr": "عادة يبدأ إدخال الطعام التكميلي حول عمر 6 أشهر، مع الاستمرار في الرضاعة حسب حالة الطفل وتوصيات الطبيب.",
-      "answerEn": "Complementary foods usually start around 6 months, while continuing breastfeeding or formula according to the baby’s needs and medical advice.",
-      "displayOrder": 3
-    },
-    {
-      "id": "30000000-0000-0000-0000-000000000004",
-      "questionAr": "هل يحتاج الرضيع لمكملات غذائية؟",
-      "questionEn": null,
-      "answerAr": "قد يحتاج بعض الأطفال إلى مكملات مثل فيتامين د، لكن القرار يعتمد على عمر الطفل، حالته الصحية، وتوصيات الطبيب أو الأخصائية.",
-      "answerEn": null,
-      "displayOrder": 4
-    },
-    {
       "id": "30000000-0000-0000-0000-000000000005",
       "questionAr": "ما فوائد الرضاعة الطبيعية؟",
       "questionEn": null,
@@ -463,14 +852,6 @@
       "displayOrder": 6
     },
     {
-      "id": "30000000-0000-0000-0000-000000000007",
-      "questionAr": "كيف أتعامل مع احتقان الثدي؟",
-      "questionEn": null,
-      "answerAr": "يمكن تخفيف الاحتقان بالرضاعة المتكررة، الكمادات الدافئة قبل الرضاعة، الكمادات الباردة بعدها، والتأكد من تفريغ الثدي بطريقة صحيحة.",
-      "answerEn": null,
-      "displayOrder": 7
-    },
-    {
       "id": "30000000-0000-0000-0000-000000000008",
       "questionAr": "ما هو الاحتقان التدريجي؟",
       "questionEn": null,
@@ -479,43 +860,39 @@
       "displayOrder": 8
     },
     {
-      "id": "30000000-0000-0000-0000-000000000009",
-      "questionAr": "ماذا أفعل إذا كان طفلي يعاني من الغازات أو المغص؟",
-      "questionEn": null,
-      "answerAr": "يمكنك تجربة التجشئة بعد الرضاعة، حمل الطفل بوضعيات مريحة، تدليك البطن بلطف، ومراجعة الأخصائية إذا كانت الأعراض مستمرة أو شديدة.",
-      "answerEn": null,
-      "displayOrder": 9
-    }
-  ],
-  "reviews": [
-    {
-      "id": "31000000-0000-0000-0000-000000000001",
-      "reviewerNameAr": "أم ليان",
-      "reviewerNameEn": "Layan’s Mother",
-      "contentAr": "الكورس كان واضحاً ومفيداً جداً، وساعدني أفهم جسمي وأستعد للحمل بثقة أكبر.",
-      "contentEn": "The course was clear and very helpful. It helped me understand my body and prepare for pregnancy with more confidence.",
-      "rating": 5,
-      "displayOrder": 1
+      "id": "30000000-0000-0000-0000-000000000010",
+      "questionAr": "متى أبدأ التأهيل بعد الولادة؟ وهل أحتاج إليه حتى لو كانت ولادتي قيصرية؟",
+      "questionEn": "When should I begin postpartum rehabilitation? Do I need it after a caesarean birth?",
+      "answerAr": "يمكن البدء بالحركة التدريجية والتمارين البسيطة حسب الحالة الصحية، ويُحدد توقيت التقييم والتأهيل وفقاً لاحتياجات كل امرأة وتعافيها.\n\nيساعد التأهيل على استعادة وظيفة عضلات البطن وقاع الحوض، والتعامل مع ندبة القيصرية عند الحاجة، والعودة التدريجية للرياضة والأنشطة اليومية، سواء كانت الولادة طبيعية أو قيصرية.",
+      "answerEn": "Gradual movement and simple exercises can begin according to your health. The timing of assessment and rehabilitation depends on each woman's needs and recovery.\n\nRehabilitation helps restore abdominal and pelvic floor function, address a caesarean scar when needed, and support a gradual return to exercise and daily activities after either vaginal or caesarean birth.",
+      "displayOrder": 10
     },
     {
-      "id": "31000000-0000-0000-0000-000000000002",
-      "reviewerNameAr": "أم يزن",
-      "reviewerNameEn": "Yazan’s Mother",
-      "contentAr": "الاستشارة مع الأخصائية طمأنتني كثيراً، وفهمت أخيراً سبب ألم الرضاعة وكيف أتعامل معه.",
-      "contentEn": "The specialist consultation reassured me and helped me understand why breastfeeding hurt and how to manage it.",
-      "rating": 5,
-      "displayOrder": 2
+      "id": "30000000-0000-0000-0000-000000000011",
+      "questionAr": "هل يمكن علاج انفصال عضلات البطن بعد الحمل والولادة بالعلاج الطبيعي؟",
+      "questionEn": "Can physiotherapy help with abdominal separation after pregnancy and birth?",
+      "answerAr": "انفصال عضلات البطن هو زيادة المسافة بين جانبي العضلة المستقيمة البطنية، ويحدث بشكل شائع خلال الحمل.\n\nيساعد العلاج الطبيعي على تحسين قوة عضلات البطن والجذع، والتحكم بالضغط داخل البطن، وتحسين الوظيفة الحركية من خلال برنامج تمارين تدريجي يناسب حالة كل امرأة.",
+      "answerEn": "Abdominal separation is an increased distance between the two sides of the rectus abdominis muscle and commonly occurs during pregnancy.\n\nPhysiotherapy helps improve abdominal and core strength, manage pressure within the abdomen, and improve movement and function through a gradual exercise programme tailored to each woman.",
+      "displayOrder": 11
     },
     {
-      "id": "31000000-0000-0000-0000-000000000003",
-      "reviewerNameAr": "أم سارة",
-      "reviewerNameEn": "Sara’s Mother",
-      "contentAr": "المحتوى مرتب وسهل، وشعرت أنه معمول للأمهات فعلاً وليس مجرد معلومات عامة.",
-      "contentEn": "The content is organized and easy to follow. It feels truly designed for mothers, not just general information.",
-      "rating": 5,
-      "displayOrder": 3
+      "id": "30000000-0000-0000-0000-000000000012",
+      "questionAr": "هل يمكن علاج الألم أثناء العلاقة الزوجية أو التشنج المهبلي بالعلاج الطبيعي؟",
+      "questionEn": "Can physiotherapy help with painful intercourse or vaginismus?",
+      "answerAr": "قد يرتبط الألم أثناء العلاقة الزوجية والتشنج المهبلي بزيادة توتر عضلات قاع الحوض وصعوبة إرخائها، أو بعوامل أخرى.\n\nيساعد العلاج الطبيعي على تحسين استرخاء العضلات والتحكم بها، من خلال تمارين التنفس والاسترخاء والعلاج اليدوي والتمارين التدريجية حسب الحالة، بهدف تخفيف الألم وتحسين الوظيفة.",
+      "answerEn": "Pain during intercourse and vaginismus may be associated with increased pelvic floor tension and difficulty relaxing the muscles, or with other factors.\n\nPhysiotherapy helps improve muscle relaxation and control using breathing and relaxation exercises, manual therapy, and gradual exercises appropriate to the individual, with the aim of reducing pain and improving function.",
+      "displayOrder": 12
+    },
+    {
+      "id": "30000000-0000-0000-0000-000000000013",
+      "questionAr": "كيف تتم جلسة التقييم والعلاج الطبيعي لصحة المرأة؟ وهل الفحص الداخلي ضروري؟",
+      "questionEn": "What happens during a women's health physiotherapy assessment? Is an internal examination necessary?",
+      "answerAr": "تبدأ الجلسة بمناقشة الأعراض والتاريخ الصحي، ثم تقييم التنفس والحركة ووظيفة عضلات البطن وقاع الحوض حسب الحاجة.\n\nقد يُقترح الفحص الداخلي للحصول على معلومات إضافية عن وظيفة عضلات قاع الحوض، لكنه ليس إلزامياً، ولا يُجرى إلا بعد شرح الإجراء والحصول على موافقة المرأة، ويحق لها رفضه.\n\nيتم بعد ذلك وضع خطة علاجية فردية تناسب احتياجاتها وأهدافها.",
+      "answerEn": "The session starts with a discussion of symptoms and health history, followed by assessment of breathing, movement, and abdominal and pelvic floor function as needed.\n\nAn internal examination may be suggested to obtain more information about pelvic floor function, but it is not mandatory. It takes place only after the procedure has been explained and consent has been given. You have the right to decline it.\n\nAn individual treatment plan is then developed around your needs and goals.",
+      "displayOrder": 13
     }
   ],
+  "reviews": [],
   "cmsPages": [
     {
       "id": "40000000-0000-0000-0000-000000000002",
@@ -527,7 +904,29 @@
       "seoDescriptionAr": "منصة عربية لأمومة أوعى.",
       "seoDescriptionEn": "An Arabic platform for conscious motherhood.",
       "ogImageUrl": null,
-      "sections": []
+      "sections": [
+        {
+          "id": "42000000-0000-0000-0000-000000000010",
+          "sectionKey": "about_platform",
+          "sectionType": "TEXT",
+          "titleAr": "منصة صغيري",
+          "titleEn": "Sagheri Platform",
+          "contentAr": "تقدم كورسات متخصصة ترافق الأم من مرحلة التخطيط للحمل وحتى بدء التغذية التكميلية لطفلها، من خلال محتوى علمي يجمع بين التغذية، والعلاج الطبيعي وصحة عضلات الحوض، ودعم الرضاعة الطبيعية. هدفنا أن نجيب على أسئلتك العملية حول الحمل، والرضاعة، والتشافي بعد الولادة بأسلوب واضح وواقعي يساعدك على المضي بثقة دون تعقيد.",
+          "contentEn": "Sagheri offers specialist courses that accompany mothers from planning a pregnancy through introducing complementary foods to their babies. Our science-based content brings together nutrition, physiotherapy and pelvic floor health, and breastfeeding support. We aim to answer your practical questions about pregnancy, breastfeeding, and recovery after birth in a clear, realistic way that helps you move forward confidently without unnecessary complexity.",
+          "contentJsonAr": {
+            "headline": "منصة صغيري",
+            "body": "تقدم كورسات متخصصة ترافق الأم من مرحلة التخطيط للحمل وحتى بدء التغذية التكميلية لطفلها، من خلال محتوى علمي يجمع بين التغذية، والعلاج الطبيعي وصحة عضلات الحوض، ودعم الرضاعة الطبيعية. هدفنا أن نجيب على أسئلتك العملية حول الحمل، والرضاعة، والتشافي بعد الولادة بأسلوب واضح وواقعي يساعدك على المضي بثقة دون تعقيد.",
+            "stats": []
+          },
+          "contentJsonEn": {
+            "headline": "Sagheri Platform",
+            "body": "Sagheri offers specialist courses that accompany mothers from planning a pregnancy through introducing complementary foods to their babies. Our science-based content brings together nutrition, physiotherapy and pelvic floor health, and breastfeeding support. We aim to answer your practical questions about pregnancy, breastfeeding, and recovery after birth in a clear, realistic way that helps you move forward confidently without unnecessary complexity.",
+            "stats": []
+          },
+          "metadata": null,
+          "displayOrder": 1
+        }
+      ]
     },
     {
       "id": "40000000-0000-0000-0000-000000000004",
@@ -609,53 +1008,19 @@
           "id": "32000000-0000-0000-0000-000000000002",
           "sectionKey": "about",
           "sectionType": "TEXT",
-          "titleAr": "عن صغيري",
-          "titleEn": "About Sagheri",
-          "contentAr": "صغيري منصة عربية هادئة تقدم محتوى موثوقاً واستشارات فردية للأمهات في كل مرحلة من رحلة الأمومة.",
-          "contentEn": "Sagheri is an Arabic-first platform offering trusted content and one-to-one consultations for mothers at every stage.",
+          "titleAr": "منصة صغيري",
+          "titleEn": "Sagheri Platform",
+          "contentAr": "تقدم كورسات متخصصة ترافق الأم من مرحلة التخطيط للحمل وحتى بدء التغذية التكميلية لطفلها، من خلال محتوى علمي يجمع بين التغذية، والعلاج الطبيعي وصحة عضلات الحوض، ودعم الرضاعة الطبيعية. هدفنا أن نجيب على أسئلتك العملية حول الحمل، والرضاعة، والتشافي بعد الولادة بأسلوب واضح وواقعي يساعدك على المضي بثقة دون تعقيد.",
+          "contentEn": "Sagheri offers specialist courses that accompany mothers from planning a pregnancy through introducing complementary foods to their babies. Our science-based content brings together nutrition, physiotherapy and pelvic floor health, and breastfeeding support. We aim to answer your practical questions about pregnancy, breastfeeding, and recovery after birth in a clear, realistic way that helps you move forward confidently without unnecessary complexity.",
           "contentJsonAr": {
-            "headline": "عن صغيري",
-            "body": "صغيري يجمع الكورسات العملية والاستشارات المتخصصة لمساعدة الأم في الحمل والرضاعة وما بعد الولادة.",
-            "stats": [
-              {
-                "value": "+500",
-                "label": "أسرة مدعومة"
-              },
-              {
-                "value": "+8",
-                "label": "سنوات خبرة"
-              },
-              {
-                "value": "4.9",
-                "label": "تقييم الأمهات"
-              },
-              {
-                "value": "+50",
-                "label": "دولة"
-              }
-            ]
+            "headline": "منصة صغيري",
+            "body": "تقدم كورسات متخصصة ترافق الأم من مرحلة التخطيط للحمل وحتى بدء التغذية التكميلية لطفلها، من خلال محتوى علمي يجمع بين التغذية، والعلاج الطبيعي وصحة عضلات الحوض، ودعم الرضاعة الطبيعية. هدفنا أن نجيب على أسئلتك العملية حول الحمل، والرضاعة، والتشافي بعد الولادة بأسلوب واضح وواقعي يساعدك على المضي بثقة دون تعقيد.",
+            "stats": []
           },
           "contentJsonEn": {
-            "headline": "About Sagheri",
-            "body": "Sagheri combines practical courses and specialist consultations to support mothers through pregnancy, breastfeeding, and postpartum care.",
-            "stats": [
-              {
-                "value": "+500",
-                "label": "families supported"
-              },
-              {
-                "value": "+8",
-                "label": "years experience"
-              },
-              {
-                "value": "4.9",
-                "label": "mother rating"
-              },
-              {
-                "value": "+50",
-                "label": "countries"
-              }
-            ]
+            "headline": "Sagheri Platform",
+            "body": "Sagheri offers specialist courses that accompany mothers from planning a pregnancy through introducing complementary foods to their babies. Our science-based content brings together nutrition, physiotherapy and pelvic floor health, and breastfeeding support. We aim to answer your practical questions about pregnancy, breastfeeding, and recovery after birth in a clear, realistic way that helps you move forward confidently without unnecessary complexity.",
+            "stats": []
           },
           "metadata": {
             "placement": "home"
@@ -767,18 +1132,6 @@
       ]
     },
     {
-      "id": "40000000-0000-0000-0000-000000000007",
-      "pageKey": "refund-policy",
-      "titleAr": "سياسة الاسترداد",
-      "titleEn": "Refund Policy",
-      "seoTitleAr": "سياسة الاسترداد",
-      "seoTitleEn": "Refund Policy",
-      "seoDescriptionAr": "سياسة الاسترداد الخاصة بمنصة صغيري.",
-      "seoDescriptionEn": "Sagheri refund policy.",
-      "ogImageUrl": null,
-      "sections": []
-    },
-    {
       "id": "40000000-0000-0000-0000-000000000005",
       "pageKey": "terms",
       "titleAr": "الشروط والأحكام",
@@ -867,9 +1220,37 @@
   ],
   "siteSettings": [
     {
+      "id": "33000000-0000-0000-0000-000000000038",
+      "settingKey": "checkout_legal_page_keys",
+      "settingValue": "[\"terms\",\"privacy\"]",
+      "valueType": "JSON",
+      "groupName": "COMMERCE"
+    },
+    {
+      "id": "33000000-0000-0000-0000-000000000033",
+      "settingKey": "consultation_booking_mode",
+      "settingValue": "REQUEST",
+      "valueType": "STRING",
+      "groupName": "CONSULTATIONS"
+    },
+    {
+      "id": "33000000-0000-0000-0000-000000000034",
+      "settingKey": "consultation_response_hours",
+      "settingValue": "24",
+      "valueType": "NUMBER",
+      "groupName": "CONSULTATIONS"
+    },
+    {
+      "id": "33000000-0000-0000-0000-000000000032",
+      "settingKey": "course_completion_certificates",
+      "settingValue": "false",
+      "valueType": "BOOLEAN",
+      "groupName": "COURSES"
+    },
+    {
       "id": "33000000-0000-0000-0000-000000000004",
       "settingKey": "default_currency",
-      "settingValue": "JOD",
+      "settingValue": "USD",
       "valueType": "STRING",
       "groupName": "REGIONAL"
     },
@@ -881,11 +1262,32 @@
       "groupName": "REGIONAL"
     },
     {
+      "id": "33000000-0000-0000-0000-000000000037",
+      "settingKey": "jordan_currency",
+      "settingValue": "JOD",
+      "valueType": "STRING",
+      "groupName": "COMMERCE"
+    },
+    {
       "id": "33000000-0000-0000-0000-000000000013",
       "settingKey": "logo_url",
       "settingValue": "/sagheri-logo.png",
       "valueType": "STRING",
       "groupName": "GENERAL"
+    },
+    {
+      "id": "33000000-0000-0000-0000-000000000030",
+      "settingKey": "show_platform_statistics",
+      "settingValue": "false",
+      "valueType": "BOOLEAN",
+      "groupName": "DISPLAY"
+    },
+    {
+      "id": "33000000-0000-0000-0000-000000000031",
+      "settingKey": "show_testimonials",
+      "settingValue": "false",
+      "valueType": "BOOLEAN",
+      "groupName": "DISPLAY"
     },
     {
       "id": "33000000-0000-0000-0000-000000000002",
@@ -900,6 +1302,13 @@
       "settingValue": "+962 XX XXX XXXX",
       "valueType": "STRING",
       "groupName": "CONTACT"
+    },
+    {
+      "id": "33000000-0000-0000-0000-000000000035",
+      "settingKey": "supported_currencies",
+      "settingValue": "[\"JOD\",\"USD\"]",
+      "valueType": "JSON",
+      "groupName": "COMMERCE"
     },
     {
       "id": "33000000-0000-0000-0000-000000000006",

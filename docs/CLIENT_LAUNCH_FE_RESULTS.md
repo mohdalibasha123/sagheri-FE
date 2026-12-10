@@ -2,6 +2,17 @@
 
 Date: 2026-12-09. Scope: `sagheri-FE` only.
 
+## Deployment Update: 2026-12-10
+
+The production Railway raw snapshot now returns HTTP 200 with three courses and
+one bundle. The FE validator incorrectly rejected the bundle's `agenda: null`;
+null/missing bundle agendas are now accepted, while malformed agendas, missing
+launch fields, wrapped responses, and retired refund pages remain rejected.
+`src/assets/content-fallback.json` was regenerated from that live raw endpoint.
+Docker no longer fetches content during image compilation: it uses the committed
+backup. Refreshes are explicit pre-commit/CI operations. The HTTP 500 observations
+below describe the December 9 local backend, not the current production snapshot.
+
 ## Status
 
 Launch UI and the subsequently supplied review supplement are implemented against
@@ -173,17 +184,17 @@ npm run content:fallback
 
 The script fetches the RAW `.json` endpoint, supports an origin or `/api/v1` base,
 requires the additive launch fields, and refuses envelope/old-schema/retired-refund
-data before overwriting the file. `npm run build:release` and the Docker build
-perform snapshot refresh before compiling production. The backend must be healthy
-and migrated first. Docker public URLs are generated using TypeScript AST updates,
+data before overwriting the file. `npm run build:release` explicitly refreshes the
+snapshot before compiling production and needs a healthy migrated backend.
+Docker uses the committed backup with `build:prod`, without a live snapshot fetch.
+Docker public URLs are generated using TypeScript AST updates,
 preserving other environment properties and deriving the backend media origin.
 
-Regeneration was attempted and failed with HTTP 500. **The old checked-in backup
-has not been refreshed and still contains older catalog data and the retired
-refund CMS entry.** Runtime excludes that page and all environments currently
-disable asset fallback, but this file is not a valid launch backup. Release
-generation intentionally fails rather than publishing it as current. Do not
-manually replace it with this prompt's reference table or test fixtures.
+The December 9 local regeneration failed with HTTP 500. On December 10 the backup
+was refreshed successfully from the production raw snapshot, including launch
+prices and bundles and excluding the retired refund page. Asset fallback remains
+disabled by the current environment flags. Never replace the backup with reference
+tables or test fixtures; regenerate from BE and review the result.
 
 A browser cannot rewrite repository files or deployed static assets after an admin
 save. Between builds the runtime snapshot cache handles updates. Updating a GitHub

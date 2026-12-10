@@ -22,3 +22,21 @@ Update the custom domain, then redeploy both services: FE (rebuild with new URLs
 
 ## Redeploy / rollback
 Push to the connected branch, or redeploy from the Railway dashboard. FE is stateless; no volumes needed.
+
+## Content fallback refresh
+Docker builds use `src/assets/content-fallback.json` from the repository and do not
+contact the backend for content. Runtime public content still comes from BE;
+the existing fallback flags and runtime cache behavior are unchanged.
+
+Refresh the backup explicitly against a healthy, migrated BE before committing or
+in a separate CI job. For PowerShell:
+
+```powershell
+$env:API_BASE_URL='https://sagheri-be-production.up.railway.app/api/v1'
+npm run content:fallback
+```
+
+Review and commit the generated JSON. `npm run build:release` remains an opt-in
+refresh-and-build command; Railway Docker builds use `build:prod` instead so a BE
+outage cannot block image compilation. A browser admin save updates only the runtime
+cache, not this repository file.
