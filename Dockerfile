@@ -14,6 +14,7 @@ RUN npm ci
 COPY . .
 RUN API_BASE_URL="$API_BASE_URL" PAYMENT_RETURN_BASE_URL="$PAYMENT_RETURN_BASE_URL" \
     node scripts/generate-prod-env.mjs \
+ && API_BASE_URL="$API_BASE_URL" npm run content:fallback \
  && npm run build:prod
 
 # Stage 2: serve static output with Nginx on Railway's PORT

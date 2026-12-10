@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { APP_ROUTES } from '../../../core/constants/app-routes';
 import { Language } from '../../../core/enums';
@@ -116,7 +116,7 @@ interface SelectOption<T extends string = string> {
 
         <p class="switch">
           {{ text('لديك حساب بالفعل؟', 'Already have an account?') }}
-          <a routerLink="/auth/login">{{ text('تسجيل الدخول', 'Login') }}</a>
+          <a routerLink="/auth/login" queryParamsHandling="preserve">{{ text('تسجيل الدخول', 'Login') }}</a>
         </p>
       </form>
     </div>
@@ -369,6 +369,7 @@ interface SelectOption<T extends string = string> {
 export class RegisterComponent {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly languageState = inject(LanguageStateService);
   private readonly cdr = inject(ChangeDetectorRef);
 
@@ -443,7 +444,11 @@ export class RegisterComponent {
     this.error.set('');
 
     this.auth.register(this.payload()).subscribe({
-      next: () => this.router.navigate([APP_ROUTES.USER_DASHBOARD]),
+      next: () => {
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+        if (returnUrl?.startsWith('/') && !returnUrl.startsWith('//') && !returnUrl.includes('\\')) void this.router.navigateByUrl(returnUrl);
+        else void this.router.navigate([APP_ROUTES.USER_DASHBOARD]);
+      },
       error: () => {
         this.error.set(this.text('تعذر إنشاء الحساب. يرجى المحاولة مرة أخرى.', 'Could not create account. Please try again.'));
         this.loading.set(false);

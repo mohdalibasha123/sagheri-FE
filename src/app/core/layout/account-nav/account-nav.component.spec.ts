@@ -71,6 +71,9 @@ describe('Account navigation', () => {
     state.setUser(user, 'token', 'refresh');
     openPanel();
     (fixture.nativeElement.querySelector('.logout') as HTMLButtonElement).click();
+    const logout = http.expectOne(`${environment.apiBaseUrl}/auth/logout`);
+    expect(logout.request.headers.get('Authorization')).toBe('Bearer token');
+    logout.flush({ success: true, data: null });
     fixture.detectChanges();
     expect(state.isAuthenticated()).toBe(false);
     expect(state.getAccessToken()).toBeNull();

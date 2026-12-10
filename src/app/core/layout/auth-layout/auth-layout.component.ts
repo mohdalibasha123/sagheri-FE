@@ -9,9 +9,6 @@ import { LanguageStateService } from '../../state/language-state.service';
   imports: [RouterOutlet],
   template: `
     <div class="auth-layout">
-      <button type="button" class="language-toggle" (click)="toggleLanguage()">
-        {{ isEnglish() ? 'العربية' : 'English' }}
-      </button>
       <router-outlet />
     </div>
   `,

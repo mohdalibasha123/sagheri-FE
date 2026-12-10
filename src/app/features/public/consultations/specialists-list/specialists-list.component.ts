@@ -4,8 +4,10 @@ import { Language } from '../../../../core/enums';
 import { PublicContentService, BackendSpecialist } from '../../../../core/services/public-content.service';
 import { LanguageStateService } from '../../../../core/state/language-state.service';
 import { specialistBioParagraphs, specialistLabels } from '../../../../core/models/specialist-content';
+import { specialistCardPhoto } from '../../../../core/services/media-url';
 
 interface Specialist {
+  imageUrl: string;
   id: string;
   name: string;
   nameEn: string;
@@ -54,6 +56,7 @@ export class SpecialistsListComponent {
     const tags = specialistLabels(specialist.specialties, specialist.specialtiesJson).slice(0, 4);
     return {
       id: specialist.id,
+      imageUrl: specialistCardPhoto(specialist.imageUrl),
       name: specialist.nameAr,
       nameEn: specialist.nameEn || specialist.nameAr,
       title: specialist.titleAr,
@@ -64,8 +67,8 @@ export class SpecialistsListComponent {
       initials: (specialist.nameAr || specialist.nameEn || 'S').trim().charAt(0),
       tags: tags.map(tag => tag.textAr),
       tagsEn: tags.map(tag => tag.textEn || tag.textAr),
-      consultationTypes: ['فيديو', 'مكالمة صوتية', 'محادثة نصية'],
-      consultationTypesEn: ['Video', 'Audio call', 'Text chat'],
+      consultationTypes: [],
+      consultationTypesEn: [],
     };
   }
 

@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, guestGuard, adminGuard } from './core/guards/auth.guard';
+import { authGuard, guestGuard, adminGuard, permissionGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   // ─── Public Layout ─────────────────────────────────────────────────────────
@@ -10,6 +10,10 @@ export const routes: Routes = [
         (m) => m.PublicLayoutComponent,
       ),
     children: [
+      {
+        path: 'courses/:courseId/lessons/:lessonId/preview',
+        loadComponent: () => import('./features/public/courses/lesson-preview/lesson-preview.component').then(m => m.LessonPreviewComponent),
+      },
       {
         path: '',
         loadComponent: () =>
@@ -76,10 +80,11 @@ export const routes: Routes = [
           import('./features/public/legal/legal.component').then((m) => m.LegalComponent),
       },
       {
-        path: 'refund-policy',
-        loadComponent: () =>
-          import('./features/public/legal/legal.component').then((m) => m.LegalComponent),
+        path: 'bundles/:slug',
+        loadComponent: () => import('./features/public/courses/course-detail/course-detail.component').then(m => m.CourseDetailComponent),
       },
+      { path: 'bundles', loadComponent: () => import('./features/public/courses/courses-list/courses-list.component').then(m => m.CoursesListComponent) },
+      { path: 'consultations/request/:specialistId', loadComponent: () => import('./features/public/consultations/consultation-booking/consultation-booking.component').then(m => m.ConsultationBookingComponent) },
       {
         path: 'checkout/course/:courseId',
         canActivate: [authGuard],
@@ -90,13 +95,16 @@ export const routes: Routes = [
       },
       {
         path: 'payment/success',
+        canActivate:[authGuard],
         loadComponent: () =>
           import('./features/checkout/payment-success/payment-success.component').then(
             (m) => m.PaymentSuccessComponent,
           ),
       },
+      { path:'payment/mock/:reference',canActivate:[authGuard],loadComponent:()=>import('./features/checkout/mock-payment/mock-payment.component').then(m=>m.MockPaymentComponent) },
       {
         path: 'payment/failure',
+        canActivate:[authGuard],
         loadComponent: () =>
           import('./features/checkout/payment-failure/payment-failure.component').then(
             (m) => m.PaymentFailureComponent,
@@ -104,6 +112,7 @@ export const routes: Routes = [
       },
       {
         path: 'payment/pending',
+        canActivate:[authGuard],
         loadComponent: () =>
           import('./features/checkout/payment-pending/payment-pending.component').then(
             (m) => m.PaymentPendingComponent,
@@ -165,6 +174,7 @@ export const routes: Routes = [
         (m) => m.UserLayoutComponent,
       ),
     children: [
+      { path: 'consultation-requests', data: { requestArea: 'user' }, loadComponent: () => import('./features/consultation-requests/consultation-requests.component').then(m => m.ConsultationRequestsComponent) },
       {
         path: 'dashboard',
         loadComponent: () =>
@@ -186,6 +196,9 @@ export const routes: Routes = [
             (m) => m.MyCoursesComponent,
           ),
       },
+      { path: 'sessions', loadComponent: () => import('./features/user/sessions/sessions.component').then(m => m.SessionsComponent) },
+      { path: 'courses/:courseId', loadComponent: () => import('./features/user/learning/learning.component').then(m => m.LearningComponent) },
+      { path: 'courses/:courseId/lessons/:lessonId', loadComponent: () => import('./features/user/learning/learning.component').then(m => m.LearningComponent) },
       {
         path: 'my-bookings',
         loadComponent: () =>
@@ -213,6 +226,12 @@ export const routes: Routes = [
         (m) => m.AdminLayoutComponent,
       ),
     children: [
+      { path: 'consultation-requests', canActivate: [permissionGuard], data: { requestArea: 'admin', permission: 'BOOKINGS_MANAGE' }, loadComponent: () => import('./features/consultation-requests/consultation-requests.component').then(m => m.ConsultationRequestsComponent) },
+      { path: 'users/:id', canActivate: [permissionGuard], data: { permission: 'PROGRESS_READ' }, loadComponent: () => import('./features/admin/users/admin-users.component').then(m => m.AdminUsersComponent) },
+      { path: 'bundles', canActivate: [permissionGuard], data: { permission: 'COURSES_MANAGE' }, loadComponent: () => import('./features/admin/courses/admin-courses.component').then(m => m.AdminCoursesComponent) },
+      { path: 'faqs', canActivate: [permissionGuard], data: { permission: 'CMS_MANAGE', editorial: 'faqs' }, loadComponent: () => import('./features/admin/editorial/admin-editorial.component').then(m => m.AdminEditorialComponent) },
+      { path: 'reviews', canActivate: [permissionGuard], data: { permission: 'CMS_MANAGE', editorial: 'reviews' }, loadComponent: () => import('./features/admin/editorial/admin-editorial.component').then(m => m.AdminEditorialComponent) },
+      { path: 'cms', canActivate: [permissionGuard], data: { permission: 'CMS_MANAGE' }, loadComponent: () => import('./features/admin/cms/admin-cms.component').then(m => m.AdminCmsComponent) },
       {
         path: 'dashboard',
         loadComponent: () =>
@@ -255,9 +274,11 @@ export const routes: Routes = [
             (m) => m.AdminSettingsComponent,
           ),
       },
+      { path: 'lesson-videos', loadComponent: () => import('./features/admin/lesson-videos/lesson-videos.component').then(m => m.LessonVideosComponent) },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ],
   },
 
+  { path: 'consultant/consultation-requests', canActivate: [authGuard,permissionGuard], data: { requestArea:'consultant', permission:'BOOKINGS_OWN_READ' }, loadComponent: () => import('./features/consultation-requests/consultation-requests.component').then(m => m.ConsultationRequestsComponent) },
   { path: '**', redirectTo: '' },
 ];

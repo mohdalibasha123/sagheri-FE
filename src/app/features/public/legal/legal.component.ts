@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { Language } from '../../../core/enums';
@@ -20,6 +21,7 @@ interface LegalClause {
   standalone: true,
   template: `
     <section class="legal-page">
+      @if (error()) { <p role="alert">{{ text('تعذر تحميل المحتوى القانوني.','Could not load legal content.') }}</p><button type="button" (click)="loadPage(pageKey)">{{ text('إعادة المحاولة','Retry') }}</button> }
       <div class="legal-hero">
         <div class="container">
           <p class="eyebrow">{{ pageKey }}</p>
@@ -186,6 +188,8 @@ export class LegalComponent {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
+  private readonly destroy = inject(DestroyRef);
+  readonly error = signal(false);
 
   pageKey = 'terms';
   page?: BackendCmsPage;
@@ -222,12 +226,13 @@ export class LegalComponent {
     return this.languageState.language() === Language.EN ? en : ar;
   }
 
-  private loadPage(pageKey: string): void {
-    this.contentService.cmsPage(pageKey).subscribe((page) => {
+  loadPage(pageKey: string): void {
+    this.error.set(false);
+    this.contentService.cmsPage(pageKey).pipe(takeUntilDestroyed(this.destroy)).subscribe({next:(page) => {
       this.page = page;
       this.updateMeta(page);
       this.cdr.markForCheck();
-    });
+    },error:()=>this.error.set(true)});
   }
 
   private toLegalContent(page: BackendCmsPage): LegalContent {

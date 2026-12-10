@@ -1,13 +1,17 @@
 :host { display: block; }
 .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 .course-detail-page { background: var(--sagheri-bg); padding-bottom: 80px; }
+.course-introduction { margin: 0; text-align: center; }
+.course-introduction figcaption { padding: 10px 0; color: var(--sagheri-muted); font-size: 14px; }
+.course-introduction figcaption strong { display: block; color: var(--sagheri-primary-dark); }
 
 .video-preview { width: 100%; height: 360px; display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 0; }
 .video-play-btn { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(0,0,0,.3); padding-inline-start: 4px; cursor: pointer; transition: transform .2s; &:hover { transform: scale(1.1); } }
 .video-badge { position: absolute; top: 16px; inset-inline-end: 16px; background: rgba(0,0,0,.55); color: #fff; font-size: 12px; padding: 6px 12px; border-radius: 999px; font-weight: 600; }
 
 .detail-layout { display: grid; grid-template-columns: 1fr 320px; gap: 32px; padding-top: 36px; align-items: start; }
-.detail-main { }
+.detail-main { min-width:0; }
+.detail-main li { line-height:1.9; margin-block:10px; overflow-wrap:anywhere; }
 .course-title { font-size: 28px; font-weight: 800; color: var(--sagheri-text); margin-bottom: 12px; line-height: 1.3; }
 .course-meta-row { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--sagheri-muted); margin-bottom: 18px; flex-wrap: wrap; }
 .stars-row { color: var(--sagheri-gold); font-weight: 700; }

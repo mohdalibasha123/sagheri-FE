@@ -1,0 +1,152 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--sagheri-text);
+}
+.workspace {
+  max-width: 1160px;
+  margin: auto;
+  padding: 32px 24px 70px;
+}
+header,
+.toolbar,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-block: 16px;
+}
+h1 {
+  font-size: 26px;
+}
+h2 {
+  font-size: 20px;
+}
+h3 {
+  font-size: 17px;
+}
+button,
+input,
+select,
+textarea {
+  min-height: 42px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid var(--sagheri-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--sagheri-text);
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  min-width: 0;
+}
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  margin: 0;
+  accent-color: var(--sagheri-secondary);
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+form,
+fieldset {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+fieldset {
+  padding: 18px 0;
+  border: 0;
+  border-block-start: 1px solid var(--sagheri-border);
+}
+.list {
+  display: grid;
+  gap: 16px;
+}
+article {
+  padding: 20px 0;
+  border-block-end: 1px solid var(--sagheri-border);
+  overflow-wrap: anywhere;
+}
+.list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  border-block-end: 1px solid var(--sagheri-border);
+}
+.error {
+  color: var(--sagheri-danger, #b3261e);
+}
+.primary {
+  background: var(--sagheri-primary);
+  color: white;
+}
+a {
+  color: var(--sagheri-primary-dark);
+}
+p {
+  line-height: 1.8;
+  white-space: pre-line;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.icon {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  flex-shrink: 0;
+}
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .workspace {
+    padding-inline: 18px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+}

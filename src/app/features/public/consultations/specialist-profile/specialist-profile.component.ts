@@ -5,6 +5,7 @@ import { BackendSpecialist, PublicContentService } from '../../../../core/servic
 import { LanguageStateService } from '../../../../core/state/language-state.service';
 import { specialistBioParagraphs, specialistLabels } from '../../../../core/models/specialist-content';
 import { SpecialistBiographyComponent } from './specialist-biography.component';
+import { backendMediaUrl } from '../../../../core/services/media-url';
 
 @Component({
   selector: 'app-specialist-profile',
@@ -14,15 +15,15 @@ import { SpecialistBiographyComponent } from './specialist-biography.component';
     <div class="profile-page">
       <div class="container">
         <div class="profile-header">
-          <div class="avatar">{{ initial }}</div>
+          <div class="avatar">@if (specialist?.imageUrl) { <img [src]="media(specialist?.imageUrl)" [alt]="t(specialist?.nameAr || '',specialist?.nameEn || '')" width="120" height="120" style="object-fit:contain;max-width:100%;height:100%" /> } @else { {{ initial }} }</div>
           <div class="header-info">
             <h1>{{ t(specialist?.nameAr || '', specialist?.nameEn || specialist?.nameAr || '') }}</h1>
             <p class="specialty">{{ t(specialist?.titleAr || '', specialist?.titleEn || specialist?.titleAr || '') }}</p>
             <p class="short-bio">
               {{ biography[0] || '' }}
             </p>
-            <a [routerLink]="['/consultations/book', specialist?.id]" class="btn-book">
-              {{ t('احجزي استشارة', 'Book Consultation') }}
+            <a [routerLink]="['/consultations/request', specialist?.id]" class="btn-book">
+              {{ t('طلب استشارة', 'Request consultation') }}
             </a>
           </div>
         </div>
@@ -46,8 +47,8 @@ import { SpecialistBiographyComponent } from './specialist-biography.component';
           <section class="biography">
             <h2>{{ t('عن الأخصائية', 'About the specialist') }}</h2>
             <app-specialist-biography [bio]="localizedBio" />
-            <a [routerLink]="['/consultations/book', specialist?.id]" class="btn-book">
-              {{ t('احجزي جلستك الفردية', 'Book your individual session') }}
+            <a [routerLink]="['/consultations/request', specialist?.id]" class="btn-book">
+              {{ t('طلب استشارة فردية', 'Request individual support') }}
             </a>
           </section>
         }
@@ -83,6 +84,7 @@ export class SpecialistProfileComponent {
   private readonly cdr = inject(ChangeDetectorRef);
 
   specialist?: BackendSpecialist;
+  readonly media = backendMediaUrl;
 
   constructor() {
     const id = this.route.snapshot.paramMap.get('id') || '';

@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { APP_ROUTES } from '../../../core/constants/app-routes';
 import { UserRole } from '../../../core/enums';
@@ -16,11 +16,10 @@ import { LanguageStateService } from '../../../core/state/language-state.service
       <form class="auth-card" (ngSubmit)="login()">
         <img src="/sagheri-logo.png" [alt]="text('شعار صغيري', 'Sagheri logo')" />
         <h1>{{ text('تسجيل الدخول', 'Login') }}</h1>
-        <p>{{ text('استخدمي أي بريد وكلمة مرور للدخول التجريبي. بريد يحتوي على admin يفتح لوحة الإدارة.', 'Use any email and password for mock login. An email containing admin opens the admin portal.') }}</p>
 
         <label>
           {{ text('البريد الإلكتروني', 'Email') }}
-          <input type="email" [(ngModel)]="form.email" name="email" placeholder="user@sagheri.local" required />
+          <input type="email" [(ngModel)]="form.email" name="email" autocomplete="email" placeholder="name@example.com" required />
         </label>
 
         <label>
@@ -29,6 +28,7 @@ import { LanguageStateService } from '../../../core/state/language-state.service
             [type]="showPassword() ? 'text' : 'password'"
             [(ngModel)]="form.password"
             name="password"
+            autocomplete="current-password"
             placeholder="كلمة المرور"
             required
           />
@@ -47,7 +47,7 @@ import { LanguageStateService } from '../../../core/state/language-state.service
         </button>
 
         <a routerLink="/auth/forgot-password">{{ text('نسيت كلمة المرور؟', 'Forgot password?') }}</a>
-        <p class="switch">{{ text('ليس لديك حساب؟', 'No account?') }} <a routerLink="/auth/register">{{ text('إنشاء حساب', 'Create account') }}</a></p>
+        <p class="switch">{{ text('ليس لديك حساب؟', 'No account?') }} <a routerLink="/auth/register" queryParamsHandling="preserve">{{ text('إنشاء حساب', 'Create account') }}</a></p>
       </form>
     </div>
   `,
@@ -163,6 +163,7 @@ import { LanguageStateService } from '../../../core/state/language-state.service
 export class LoginComponent {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly languageState = inject(LanguageStateService);
 
   readonly showPassword = signal(false);
@@ -170,8 +171,8 @@ export class LoginComponent {
   readonly error = signal('');
 
   readonly form = {
-    email: 'user@sagheri.local',
-    password: 'password',
+    email: '',
+    password: '',
   };
 
   login(): void {
@@ -188,7 +189,9 @@ export class LoginComponent {
         const target = res.user.roles.includes(UserRole.ADMIN)
           ? APP_ROUTES.ADMIN_DASHBOARD
           : APP_ROUTES.USER_DASHBOARD;
-        this.router.navigate([target]);
+        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+        if (returnUrl?.startsWith('/') && !returnUrl.startsWith('//') && !returnUrl.includes('\\')) void this.router.navigateByUrl(returnUrl);
+        else void this.router.navigate([target]);
       },
       error: () => {
         this.error.set(this.text('تعذر تسجيل الدخول. يرجى المحاولة مرة أخرى.', 'Could not log in. Please try again.'));

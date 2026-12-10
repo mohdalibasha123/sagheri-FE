@@ -1,10 +1,11 @@
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, tap } from 'rxjs';
+import { Observable, filter, tap } from 'rxjs';
 import { ApiService } from '../services/api.service';
 import { AuthStateService } from '../state/auth-state.service';
 import { API_ENDPOINTS } from '../constants/api-endpoints';
 import { APP_ROUTES } from '../constants/app-routes';
+import { TokenSessionService } from './token-session.service';
 import {
   LoginRequest,
   LoginResponse,
@@ -19,11 +20,12 @@ export class AuthService {
   private readonly api = inject(ApiService);
   private readonly authState = inject(AuthStateService);
   private readonly router = inject(Router);
+  private readonly tokens = inject(TokenSessionService);
 
   login(request: LoginRequest): Observable<LoginResponse> {
     return this.api.post<LoginResponse>(API_ENDPOINTS.auth.login, request).pipe(
       tap((res) => {
-        this.authState.setUser(res.user, this.accessToken(res), res.refreshToken ?? '');
+        this.authState.setUser(res.user, this.accessToken(res), res.refreshToken ?? '', res.sessionId ?? null);
       }),
     );
   }
@@ -31,23 +33,26 @@ export class AuthService {
   register(request: RegisterRequest): Observable<LoginResponse> {
     return this.api.post<LoginResponse>(API_ENDPOINTS.auth.register, request).pipe(
       tap((res) => {
-        this.authState.setUser(res.user, this.accessToken(res), res.refreshToken ?? '');
+        this.authState.setUser(res.user, this.accessToken(res), res.refreshToken ?? '', res.sessionId ?? null);
       }),
     );
   }
 
   logout(): void {
+    const token = this.authState.getAccessToken();
     this.authState.clearUser();
+    if (token) this.tokens.revoke(token);
     this.router.navigate([APP_ROUTES.HOME]);
   }
 
-  refreshToken(): Observable<{ accessToken: string }> {
-    const refreshToken = this.authState.getRefreshToken();
-    return this.api.post<{ accessToken: string }>(API_ENDPOINTS.auth.refresh, { refreshToken });
+  refreshToken(): Observable<LoginResponse> {
+    return this.tokens.refresh(this.authState.getAccessToken());
   }
 
   getCurrentUser(): Observable<UserProfile> {
+    const sessionId = this.authState.currentSessionId();
     return this.api.get<UserProfile>(API_ENDPOINTS.auth.me).pipe(
+      filter(user => user.id === this.authState.currentUser()?.id && sessionId === this.authState.currentSessionId()),
       tap((user) => {
         const token = this.authState.getAccessToken() ?? '';
         const refresh = this.authState.getRefreshToken() ?? '';

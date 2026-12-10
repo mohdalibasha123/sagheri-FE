@@ -1,46 +1,50 @@
-// Generates src/environments/environment.prod.ts from build-time public URLs.
-// Usage: API_BASE_URL=... PAYMENT_RETURN_BASE_URL=... node scripts/generate-prod-env.mjs
-import { writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { readFile, writeFile } from 'node:fs/promises';
+import ts from 'typescript';
 
-function fail(message) {
-  console.error(`generate-prod-env: ${message}`);
-  process.exit(1);
+function publicUrl(name, api = false) {
+  const value = process.env[name];
+  if (!value) throw new Error(`${name} is required`);
+  const url = new URL(value);
+  if (
+    url.protocol !== 'https:' ||
+    /^(localhost|127\.0\.0\.1|\[::1\])$/.test(url.hostname) ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash
+  )
+    throw new Error(`${name} must be a public HTTPS URL without credentials, query, or fragment`);
+  if (api && !url.pathname.endsWith('/api/v1')) throw new Error('API_BASE_URL must end in /api/v1');
+  return url;
 }
-
-function readUrl(name, { stripTrailingSlash = true } = {}) {
-  const raw = (process.env[name] ?? '').trim();
-  if (!raw) fail(`${name} is required`);
-  let url;
-  try {
-    url = new URL(raw);
-  } catch {
-    fail(`${name} is not a valid URL`);
-  }
-  if (url.protocol !== 'https:') fail(`${name} must use https`);
-  if (/^(localhost|127\.|0\.0\.0\.0|\[::1\])/i.test(url.hostname) || url.hostname.endsWith('.internal')) {
-    fail(`${name} must not point to localhost or a private/internal host`);
-  }
-  if (url.search || url.hash) fail(`${name} must not contain a query or fragment`);
-  const value = url.toString();
-  return stripTrailingSlash ? value.replace(/\/+$/, '') : value;
-}
-
-const apiBaseUrl = readUrl('API_BASE_URL');
-const paymentReturnBaseUrl = readUrl('PAYMENT_RETURN_BASE_URL');
-
-const environment = {
-  production: true,
-  profile: 'prod',
-  apiBaseUrl,
-  paymentReturnBaseUrl,
-  enableMockApi: false,
-  enableContentFallbackJson: false,
-  enableDebugLogs: false,
-  defaultLanguage: 'ar',
-  defaultDirection: 'rtl',
+const api = publicUrl('API_BASE_URL', true);
+const paymentReturn = publicUrl('PAYMENT_RETURN_BASE_URL');
+const path = 'src/environments/environment.prod.ts';
+const source = ts.createSourceFile(
+  path,
+  await readFile(path, 'utf8'),
+  ts.ScriptTarget.Latest,
+  true,
+);
+const values = {
+  apiBaseUrl: api.href,
+  backendOrigin: api.origin,
+  paymentReturnBaseUrl: paymentReturn.href.replace(/\/$/, ''),
 };
-
-const target = fileURLToPath(new URL('../src/environments/environment.prod.ts', import.meta.url));
-writeFileSync(target, `export const environment = ${JSON.stringify(environment, null, 2)};\n`);
-console.log(`generate-prod-env: wrote environment.prod.ts (api=${apiBaseUrl})`);
+const transformer = (context) => (root) =>
+  ts.visitNode(root, function visit(node) {
+    if (
+      ts.isPropertyAssignment(node) &&
+      ts.isIdentifier(node.name) &&
+      Object.hasOwn(values, node.name.text)
+    )
+      return ts.factory.updatePropertyAssignment(
+        node,
+        node.name,
+        ts.factory.createStringLiteral(values[node.name.text]),
+      );
+    return ts.visitEachChild(node, visit, context);
+  });
+const result = ts.transform(source, [transformer]);
+await writeFile(path, ts.createPrinter().printFile(result.transformed[0]), 'utf8');
+result.dispose();

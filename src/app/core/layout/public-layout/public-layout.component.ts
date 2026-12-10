@@ -1,7 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { LanguageStateService } from '../../state/language-state.service';
 import { Language } from '../../enums';
+import { PublicContentService } from '../../services/public-content.service';
 
 @Component({
   selector: 'app-public-layout',
@@ -9,9 +11,6 @@ import { Language } from '../../enums';
   imports: [RouterOutlet, RouterLink],
   template: `
     <div class="page-shell">
-      <button type="button" class="language-toggle" (click)="toggleLanguage()">
-        {{ isEnglish() ? 'العربية' : 'English' }}
-      </button>
 
 
       <main>
@@ -27,14 +26,13 @@ import { Language } from '../../enums';
           </div>
 
           <address>
-            <a href="mailto:support@sagheri.com">support@sagheri.com</a>
-            <span dir="ltr">+962 XXXXXXXX</span>
+            @if (supportEmail()) { <a [href]="'mailto:'+supportEmail()">{{ supportEmail() }}</a> }
+            @if (supportPhone()) { <a [href]="'tel:'+supportPhone()" dir="ltr">{{ supportPhone() }}</a> }
           </address>
 
           <div class="footer-links">
             <a routerLink="/privacy">{{ text('سياسة الخصوصية', 'Privacy Policy') }}</a>
             <a routerLink="/terms">{{ text('الشروط والأحكام', 'Terms') }}</a>
-            <a routerLink="/refund-policy">{{ text('سياسة الاسترداد', 'Refund Policy') }}</a>
           </div>
         </div>
         <p class="copyright">
@@ -160,6 +158,16 @@ import { Language } from '../../enums';
 })
 export class PublicLayoutComponent {
   private readonly languageState = inject(LanguageStateService);
+  readonly supportEmail = signal('');
+  readonly supportPhone = signal('');
+  constructor() {
+    inject(PublicContentService).siteSettings().pipe(takeUntilDestroyed()).subscribe({next:settings=>{
+      const email=settings.find(item=>item.settingKey==='support_email')?.settingValue || '';
+      const phone=settings.find(item=>item.settingKey==='support_phone')?.settingValue || '';
+      this.supportEmail.set(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?email:'');
+      this.supportPhone.set(/^\+[1-9][0-9\s()-]{7,20}$/.test(phone)?phone:'');
+    },error:()=>{}});
+  }
 
   isEnglish(): boolean {
     return this.languageState.language() === Language.EN;

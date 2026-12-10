@@ -9,7 +9,6 @@ export const APP_ROUTES = {
   ABOUT: 'about',
   TERMS: 'terms',
   PRIVACY: 'privacy',
-  REFUND_POLICY: 'refund-policy',
 
   AUTH: 'auth',
   LOGIN: 'auth/login',

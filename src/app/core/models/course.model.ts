@@ -8,6 +8,12 @@ export interface Course {
   thumbnailUrl: string;
   videoPreviewUrl?: string;
   price: number;
+  priceAmount?: number;
+  priceAmountUsd?: number;
+  accessMonths?: number;
+  bundle?: boolean;
+  includedCourseIds?: string[];
+  agenda?: import('../services/public-content.service').AgendaSection[];
   currency: string;
   durationMinutes: number;
   lessonsCount: number;

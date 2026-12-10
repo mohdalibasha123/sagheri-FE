@@ -17,6 +17,20 @@
         {{ text('حسابي', 'My account') }}
       </a>
       <a routerLink="/user/profile" (click)="close()">{{ text('الملف الشخصي', 'Profile') }}</a>
+      <a routerLink="/user/my-courses" (click)="close()">{{ text('كورساتي', 'My courses') }}</a>
+      <a routerLink="/user/payment-history" (click)="close()">{{ text('سجل المدفوعات','Payment history') }}</a>
+      <a routerLink="/user/sessions" (click)="close()">{{ text('الجلسات والأجهزة', 'Sessions and devices') }}</a>
+      <a routerLink="/user/consultation-requests" (click)="close()">{{ text('طلبات الاستشارة','Consultation requests') }}</a>
+      @if (authState.hasPermission('BOOKINGS_OWN_READ')) { <a routerLink="/consultant/consultation-requests" (click)="close()">{{ text('طلبات أخصائيتي','My specialist requests') }}</a> }
+      @if (authState.hasPermission('BOOKINGS_MANAGE')) { <a routerLink="/admin/consultation-requests" (click)="close()">{{ text('إدارة طلبات الاستشارة','Manage consultation requests') }}</a> }
+      @if (authState.hasPermission('COURSES_MANAGE')) { <a routerLink="/admin/courses" (click)="close()">{{ text('إدارة الكورسات والباقات','Manage courses and bundles') }}</a> }
+      @if (authState.hasPermission('CMS_MANAGE')) { <a routerLink="/admin/faqs" (click)="close()">{{ text('إدارة الأسئلة','Manage FAQs') }}</a><a routerLink="/admin/reviews" (click)="close()">{{ text('إدارة التقييمات','Manage reviews') }}</a><a routerLink="/admin/cms" (click)="close()">{{ text('محتوى المنصة','Platform content') }}</a> }
+      @if (authState.hasPermission('USERS_MANAGE')) { <a routerLink="/admin/users" (click)="close()">{{ text('العملاء والتقدم','Customers and progress') }}</a> }
+      @if (authState.hasPermission('SPECIALISTS_MANAGE')) { <a routerLink="/admin/specialists" (click)="close()">{{ text('إدارة الأخصائيات والحسابات','Specialists and linked accounts') }}</a> }
+      @if (authState.hasPermission('SETTINGS_MANAGE')) { <a routerLink="/admin/settings" (click)="close()">{{ text('إعدادات الموقع','Site settings') }}</a> }
+      @if (authState.hasPermission('LESSONS_MANAGE')) {
+        <a routerLink="/admin/lesson-videos" (click)="close()">{{ text('فيديوهات الدروس','Lesson videos') }}</a>
+      }
       <button type="button" class="logout" (click)="logout()">
         <svg lucideLogOut [size]="18" aria-hidden="true"></svg>
         {{ text('تسجيل الخروج', 'Log out') }}

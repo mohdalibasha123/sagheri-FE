@@ -6,6 +6,25 @@ All project changes, implementation decisions, and version history are recorded 
 
 ## [Unreleased] — In Progress
 
+### Client Launch And Controlled Review UI (2026-12-09)
+
+- Added backend-driven bundles/agendas, independent persisted JOD/USD pricing, finite-access history, live authenticated checkout, and CMS legal content.
+- Replaced the consultation calendar/payment journey with validated request submission, customer receipts, and permission-scoped staff queues.
+- Added bundle/course/CMS/FAQ/review/settings administration, customer progress views, consultant account/link controls, and public snapshot refresh after writes.
+- Removed fake API successes, unsupported ratings/statistics/certificate/lifetime claims, and standalone refund navigation; retained Terms clause 5 and biography sanitization.
+- Added API-driven public intro video playback and server-approved reviewer disclosure/payment simulation/samples without replacing Mux-protected lessons or fabricating access.
+- Added validated release snapshot generation, media-origin configuration, responsive shared currency controls, and launch/review regression coverage.
+- Detailed results and live-backend/fallback blockers: `docs/CLIENT_LAUNCH_FE_RESULTS.md`. Backend files and database contents were not changed.
+
+### Mux Frontend Streaming And Sessions (2026-11-04)
+
+- Implemented typed private playback/session/video APIs, purchased-course learning and previews, serialized progress saves, and admin direct uploads/status controls.
+- Added a fail-closed player lifecycle with WAITING/countdown, token renewal, teardown, explicit takeover, and a bilingual accessible session dialog.
+- Added session management and account links, server logout revocation, serialized refresh, cross-tab state handling, and API-only auth headers.
+- Kept backend files, database contents, public content snapshots, and fallback data unchanged for this work.
+- Documented routes, user/admin flows, security limits, and live acceptance blockers in `docs/MUX_STREAMING_FLOW.md`.
+- Verification: 49 FE tests and build pass; fixture browser checks pass for mobile Arabic and desktop English. Existing Home/Consultation SCSS warnings remain. Actual Mux/DRM playback and PostgreSQL concurrency remain unverified.
+
 ### HTML Specialist Biographies (2026-11-04)
 
 - Added backend seed 006 to upgrade both specialists' Arabic/English biography attributes to semantic HTML without changing already-applied seed 005.

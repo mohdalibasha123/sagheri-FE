@@ -20,6 +20,9 @@ export interface RegisterRequest {
 }
 
 export interface LoginResponse {
+  sessionId?: string;
+  expiresAt?: string;
+  refreshExpiresAt?: string;
   accessToken?: string;
   token?: string;
   refreshToken?: string;

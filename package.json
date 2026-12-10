@@ -9,6 +9,7 @@
     "build:local": "ng build --configuration local",
     "build:dev": "ng build --configuration dev",
     "build:prod": "ng build --configuration production",
+    "build:release": "npm run content:fallback && npm run build:prod",
     "content:fallback": "node scripts/fetch-content-fallback.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
@@ -26,6 +27,8 @@
     "@angular/router": "^21.2.0",
     "@jsverse/transloco": "^7.6.1",
     "@lucide/angular": "^1.67.0",
+    "@mux/mux-player": "^3.14.1",
+    "@mux/mux-uploader": "^1.6.1",
     "date-fns": "^4.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"

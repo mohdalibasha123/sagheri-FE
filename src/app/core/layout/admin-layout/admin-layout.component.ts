@@ -9,14 +9,12 @@ import { LanguageStateService } from '../../state/language-state.service';
   imports: [RouterOutlet],
   template: `
     <div class="admin-layout">
-      <button type="button" class="language-toggle" (click)="toggleLanguage()">
-        {{ isEnglish() ? 'العربية' : 'English' }}
-      </button>
       <router-outlet />
     </div>
   `,
   styles: [`
     .admin-layout {
+      display: block;
       min-height: 100vh;
       background: var(--sagheri-bg);
     }

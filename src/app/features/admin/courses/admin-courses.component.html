@@ -1,0 +1,283 @@
+<section class="workspace">
+  <h1>{{ t('الكورسات والباقات', 'Courses and bundles') }}</h1>
+  @if (!auth.hasPermission('COURSES_MANAGE')) {
+    <p role="alert">{{ t('لا تتوفر الصلاحية', 'Access denied') }}</p>
+  } @else {
+    <div class="toolbar">
+      <button type="button" (click)="create(false)">
+        <svg lucidePlus [size]="18"></svg>{{ t('كورس جديد', 'New course') }}</button
+      ><button type="button" (click)="create(true)">
+        <svg lucidePlus [size]="18"></svg>{{ t('باقة جديدة', 'New bundle') }}</button
+      ><button type="button" [disabled]="loading()" (click)="load()">
+        {{ t('تحديث', 'Refresh') }}
+      </button>
+    </div>
+    @if (error()) {
+      <p role="alert" class="error">{{ error() }}</p>
+    }
+    @if (loading()) {
+      <p role="status">{{ t('جارٍ التحميل', 'Loading') }}</p>
+    }
+    @if (archiveId()) {
+      <div>
+        <p>
+          {{
+            t(
+              'أرشفة الباقة؟ تبقى المشتريات السابقة محفوظة.',
+              'Archive this bundle? Previous purchases are preserved.'
+            )
+          }}
+        </p>
+        <button type="button" [disabled]="saving()" (click)="archive()">
+          {{ t('تأكيد الأرشفة', 'Confirm archive') }}</button
+        ><button type="button" (click)="archiveId.set(null)">{{ t('إلغاء', 'Cancel') }}</button>
+      </div>
+    }
+    @if (draft(); as product) {
+      <form #editor="ngForm" (ngSubmit)="save(editor.valid)">
+        <fieldset [disabled]="saving()">
+          <h2>{{ product.bundle ? t('الباقة', 'Bundle') : t('الكورس', 'Course') }}</h2>
+          <div class="grid">
+            <label>العنوان<input name="titleAr" [(ngModel)]="product.titleAr" required /></label
+            ><label
+              >English title<input
+                name="titleEn"
+                [(ngModel)]="product.titleEn"
+                required
+                dir="ltr" /></label
+            ><label
+              >{{ t('الرابط', 'Slug')
+              }}<input
+                name="slug"
+                [(ngModel)]="product.slug"
+                required
+                pattern="[a-z0-9]+(-[a-z0-9]+)*"
+                dir="ltr" /></label
+            ><label
+              >{{ t('الترتيب', 'Display order')
+              }}<input name="order" type="number" [(ngModel)]="product.displayOrder" /></label
+            ><label
+              >العنوان الفرعي<input name="subtitleAr" [(ngModel)]="product.subtitleAr" /></label
+            ><label
+              >English subtitle<input
+                name="subtitleEn"
+                [(ngModel)]="product.subtitleEn"
+                dir="ltr" /></label
+            ><label
+              >الوصف<textarea
+                name="descriptionAr"
+                [(ngModel)]="product.descriptionAr"
+                required
+              ></textarea></label
+            ><label
+              >English description<textarea
+                name="descriptionEn"
+                [(ngModel)]="product.descriptionEn"
+                required
+                dir="ltr"
+              ></textarea>
+            </label>
+            <label
+              >{{ t('رابط الصورة', 'Thumbnail URL')
+              }}<input name="thumbnailUrl" [(ngModel)]="product.thumbnailUrl" dir="ltr"
+            /></label>
+            @if (!product.bundle) {
+              <label
+                >{{ t('رابط مقدمة الكورس', 'Course introduction URL')
+                }}<input name="videoPreviewUrl" [(ngModel)]="product.videoPreviewUrl" dir="ltr"
+              /></label>
+            }
+            <label
+              >{{ t('السعر بالدينار', 'JOD price')
+              }}<input
+                name="priceJod"
+                type="number"
+                [(ngModel)]="product.priceAmount"
+                min="0"
+                step="0.01"
+                required /></label
+            ><label
+              >{{ t('السعر بالدولار', 'USD price')
+              }}<input
+                name="priceUsd"
+                type="number"
+                [(ngModel)]="product.priceAmountUsd"
+                min="0"
+                step="0.01"
+                required /></label
+            ><label
+              >{{ t('أشهر الوصول', 'Access months')
+              }}<input
+                name="accessMonths"
+                type="number"
+                [(ngModel)]="product.accessMonths"
+                min="1"
+                max="120"
+                step="1"
+                required /></label
+            ><label class="check"
+              ><input name="active" type="checkbox" [(ngModel)]="product.active" />{{
+                t('منشور', 'Active')
+              }}</label
+            >
+            @if (!product.bundle) {
+              <label
+                >{{ t('عدد الفيديوهات', 'Video count')
+                }}<input
+                  name="lessonsCount"
+                  type="number"
+                  min="0"
+                  step="1"
+                  [(ngModel)]="product.lessonsCount" /></label
+              ><label
+                >{{ t('المدة بالدقائق', 'Duration in minutes')
+                }}<input
+                  name="durationMinutes"
+                  type="number"
+                  min="0"
+                  step="1"
+                  [(ngModel)]="product.durationMinutes"
+              /></label>
+            }
+          </div>
+          @if (product.bundle) {
+            <fieldset>
+              <legend>{{ t('الكورسات المشمولة', 'Included individual courses') }}</legend>
+              @for (course of individuals(); track course.id) {
+                <label class="check"
+                  ><input
+                    type="checkbox"
+                    [checked]="product.includedCourseIds?.includes(course.id)"
+                    [disabled]="!course.active && !product.includedCourseIds?.includes(course.id)"
+                    (change)="member(course.id, $any($event.target).checked)"
+                  />{{ t(course.titleAr, course.titleEn) }}
+                  @if (!course.active) {
+                    <span>{{ t('غير منشور', 'Inactive') }}</span>
+                  }
+                </label>
+              }
+              <p>
+                {{ totals().videos }} {{ t('فيديو', 'videos') }} · {{ totals().minutes }}
+                {{ t('دقيقة', 'minutes') }}
+              </p>
+              @if (!valid()) {
+                <p class="error">
+                  {{
+                    t(
+                      'اختاري كورساً فردياً منشوراً واحداً على الأقل. أزيلي أي عضوية غير صالحة.',
+                      'Select at least one active individual course. Remove invalid memberships.'
+                    )
+                  }}
+                </p>
+              }
+            </fieldset>
+          }
+          <h2>{{ t('أجندة التعلم', 'Learning agenda') }}</h2>
+          @for (section of product.agenda || []; track $index; let i = $index) {
+            <fieldset>
+              <div class="actions">
+                <h3>{{ i + 1 }}</h3>
+                <button
+                  class="icon"
+                  type="button"
+                  (click)="removeSection(i)"
+                  [title]="t('حذف القسم', 'Remove section')"
+                >
+                  <svg lucideTrash2 [size]="18"></svg>
+                </button>
+              </div>
+              <div class="grid">
+                <label
+                  >عنوان القسم<input
+                    [name]="'sectionAr' + i"
+                    [(ngModel)]="section.titleAr"
+                    maxlength="255"
+                    required /></label
+                ><label
+                  >Section title<input
+                    [name]="'sectionEn' + i"
+                    [(ngModel)]="section.titleEn"
+                    maxlength="255"
+                    required
+                    dir="ltr"
+                /></label>
+              </div>
+              @for (item of section.items; track $index; let j = $index) {
+                <div class="grid">
+                  <label
+                    >النص<textarea
+                      [name]="'itemAr' + i + '-' + j"
+                      [(ngModel)]="item.textAr"
+                      maxlength="5000"
+                      required
+                    ></textarea></label
+                  ><label
+                    >Item text<textarea
+                      [name]="'itemEn' + i + '-' + j"
+                      [(ngModel)]="item.textEn"
+                      maxlength="5000"
+                      required
+                      dir="ltr"
+                    ></textarea>
+                  </label>
+                </div>
+                <button
+                  class="icon"
+                  type="button"
+                  [disabled]="section.items.length === 1"
+                  (click)="section.items.splice(j, 1)"
+                  [title]="t('حذف البند', 'Remove item')"
+                >
+                  <svg lucideTrash2 [size]="18"></svg>
+                </button>
+              }
+              <button
+                type="button"
+                (click)="addItem(section)"
+                [disabled]="section.items.length >= 100"
+              >
+                <svg lucidePlus [size]="18"></svg>{{ t('إضافة بند', 'Add item') }}
+              </button>
+            </fieldset>
+          }
+          <button
+            type="button"
+            (click)="addSection()"
+            [disabled]="(product.agenda?.length || 0) >= 20"
+          >
+            <svg lucidePlus [size]="18"></svg>{{ t('إضافة قسم', 'Add section') }}
+          </button>
+          <div class="actions">
+            <button class="primary" type="submit" [disabled]="saving() || !valid()">
+              {{ t('حفظ', 'Save') }}</button
+            ><button type="button" (click)="draft.set(null)">{{ t('إلغاء', 'Cancel') }}</button>
+          </div>
+        </fieldset>
+      </form>
+    } @else {
+      @for (bundle of [false, true]; track bundle) {
+        <h2>{{ bundle ? t('الباقات', 'Bundles') : t('الكورسات', 'Individual courses') }}</h2>
+        @for (product of products(); track product.id) {
+          @if (!!product.bundle === bundle) {
+            <div class="list-row">
+              <span
+                >{{ t(product.titleAr, product.titleEn) }} ·
+                {{ product.active ? t('منشور', 'Active') : t('غير منشور', 'Inactive') }}</span
+              >
+              <div class="actions">
+                <button type="button" [disabled]="loading()" (click)="edit(product)">
+                  {{ t('تعديل', 'Edit') }}
+                </button>
+                @if (bundle && product.active) {
+                  <button type="button" (click)="archiveId.set(product.id)">
+                    {{ t('أرشفة', 'Archive') }}
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        }
+      }
+    }
+  }
+</section>

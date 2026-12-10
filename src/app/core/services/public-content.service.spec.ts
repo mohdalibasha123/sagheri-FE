@@ -2,7 +2,11 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { environment } from '../../../environments/environment';
-import { BackendCmsPage, PublicContentService, PublicContentSnapshot } from './public-content.service';
+import {
+  BackendCmsPage,
+  PublicContentService,
+  PublicContentSnapshot,
+} from './public-content.service';
 
 describe('PublicContentService content sources', () => {
   let service: PublicContentService;
@@ -12,14 +16,27 @@ describe('PublicContentService content sources', () => {
   const pageUrl = `${environment.apiBaseUrl}/cms/pages/terms`;
   const assetUrl = 'assets/content-fallback.json';
   const page: BackendCmsPage = {
-    id: 'terms', pageKey: 'terms', titleAr: '', titleEn: 'Backend terms', sections: [],
+    id: 'terms',
+    pageKey: 'terms',
+    titleAr: '',
+    titleEn: 'Backend terms',
+    sections: [],
   };
   const snapshot: PublicContentSnapshot = {
-    schemaVersion: 1, generatedAt: '', source: 'backend', courses: [], specialists: [],
-    consultationTypes: [], faqs: [], reviews: [], cmsPages: [page], siteSettings: [],
+    schemaVersion: 1,
+    generatedAt: '',
+    source: 'backend',
+    courses: [],
+    specialists: [],
+    consultationTypes: [],
+    faqs: [],
+    reviews: [],
+    cmsPages: [page],
+    siteSettings: [],
   };
 
   beforeEach(() => {
+    localStorage.clear();
     environment.enableContentFallbackJson = false;
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
@@ -29,6 +46,7 @@ describe('PublicContentService content sources', () => {
   });
 
   afterEach(() => {
+    localStorage.clear();
     environment.enableContentFallbackJson = initialFallback;
     http.verify();
   });
@@ -47,7 +65,8 @@ describe('PublicContentService content sources', () => {
     service.snapshot().subscribe({ error: failure });
     http.expectOne(snapshotUrl).flush({}, { status: 503, statusText: 'Unavailable' });
 
-    expect(failure).toHaveBeenCalledOnce();
+    expect(service.unavailable()).toBe(true);
+    expect(failure).not.toHaveBeenCalled();
     http.expectNone(assetUrl);
   });
 

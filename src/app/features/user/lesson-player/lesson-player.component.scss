@@ -1,0 +1,8 @@
+:host { display:block; }
+.player-frame { position:relative; aspect-ratio:16/9; width:100%; min-height:220px; background:#201f1d; color:#fff; border-radius:8px; overflow:hidden; }
+.player-mount { position:absolute; inset:0; }
+.player-state { position:absolute; inset:0; padding:24px; display:flex; flex-direction:column; gap:16px; align-items:center; justify-content:center; text-align:center; overflow:auto; }
+.player-state p { max-width:540px; margin:0; font-size:14px; line-height:1.8; }
+button { min-height:44px; padding:10px 18px; border:0; border-radius:6px; background:var(--sagheri-secondary); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+a { color:#fff; font-size:14px; }
+.progress-error { color:var(--sagheri-primary-dark,#8f5647); font-size:13px; padding-block:10px; }
